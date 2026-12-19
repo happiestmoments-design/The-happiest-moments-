@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>شركاء The Happiest Moments</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=Tajawal:wght@400;500;700&family=Cormorant+Garamond:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--night:#0f0c09;--gold:#c9a25a;--gold2:#e2c48a;--gold3:#9c7a3c;--cream:#efe5d3}
+*{box-sizing:border-box;min-width:0;margin:0}
+body{min-height:100vh;background:radial-gradient(ellipse 80% 50% at 50% 0%,rgba(184,105,42,.28),transparent 70%),linear-gradient(180deg,#0b0d14,#0f0c09 50%,#120c07);color:var(--cream);font:400 17px/1.7 'Tajawal',system-ui,sans-serif;display:flex;justify-content:center;padding:40px 18px 60px}
+.wrap{width:100%;max-width:520px}
+.logo{display:block;width:150px;margin:0 auto 10px;color:var(--gold)}
+.brand{text-align:center;font:600 24px/1 'Cormorant Garamond',serif;color:#fff;letter-spacing:.03em;margin-bottom:30px}
+.card{background:linear-gradient(160deg,#1b150e,#120e0a);border:1px solid rgba(201,162,90,.4);border-radius:26px;padding:30px 24px;box-shadow:0 40px 80px -40px #000}
+h1{font:700 32px/1.3 'El Messiri',serif;color:#fff;margin-bottom:8px;text-align:center}
+.lead{text-align:center;color:#c8bba6;margin-bottom:26px}
+label{display:block;font-weight:500;margin:16px 0 8px;color:var(--gold2);font-size:15px}
+input{width:100%;height:52px;border-radius:14px;border:1px solid rgba(201,162,90,.4);background:#0b0907;color:#fff;font:400 16px/1 'Tajawal',sans-serif;padding:0 16px}
+input:focus{outline:none;border-color:var(--gold2)}
+.ltr{direction:ltr;text-align:left;letter-spacing:.06em;text-transform:uppercase}
+.hint{font-size:13px;color:#9d917f;margin-top:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:54px;margin-top:24px;border:0;border-radius:999px;font:500 17px/1 'Tajawal',sans-serif;cursor:pointer;background:linear-gradient(135deg,var(--gold3),var(--gold) 45%,var(--gold2) 70%,var(--gold));color:#1b1712;text-decoration:none}
+.btn.line{background:none;border:1px solid rgba(201,162,90,.6);color:var(--cream);margin-top:12px}
+.btn svg{width:20px;height:20px}
+.err{color:#f0a3a3;font-size:14px;margin-top:10px;min-height:20px}
+#result{display:none;text-align:center}
+#result.show{display:block}
+.code{font:600 46px/1 'Cormorant Garamond',serif;letter-spacing:.12em;color:#fff;direction:ltr;padding:22px 10px;margin:18px 0 6px;border:1.5px dashed rgba(226,196,138,.6);border-radius:18px;background:rgba(201,162,90,.06)}
+.share{direction:ltr;font-size:14px;color:#c8bba6;word-break:break-all;margin-top:10px}
+.ok{color:#9fd69b;font-size:14px;min-height:20px;margin-top:8px}
+.locked{text-align:center;color:#c8bba6}
+.foot{text-align:center;font-size:13px;color:#7d7262;margin-top:26px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <svg class="logo" viewBox="0 0 120 64" aria-hidden="true"><g stroke="currentColor" stroke-width="1.1" stroke-linecap="round"><path d="M60 6v14M47 8l3.4 13M73 8l-3.4 13M35 13l6.4 11.4M85 13l-6.4 11.4M25 21l9 9M95 21l-9 9M18 31l11 5.5M102 31l-11 5.5M53.5 7l1.6 13.6M66.5 7l-1.6 13.6M41 10l4.8 12.4M79 10l-4.8 12.4M30 17l7.6 10M90 17l-7.6 10"/></g><path d="M38 44a22 22 0 0144 0Z" fill="#d4af6a"/><path d="M8 44h104" stroke="currentColor" stroke-width="1.6"/><path d="M40 49h40M47 53h26M53 57h14" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" opacity=".7"/></svg>
+  <p class="brand">The Happiest Moments</p>
+
+  <div class="card" id="locked" hidden><p class="locked">هذا الرابط غير صالح. تواصل مع فريق The Happiest Moments للحصول على رابطك الخاص.</p></div>
+
+  <div class="card" id="formCard" hidden>
+    <h1>أهلاً بك شريكنا</h1>
+    <p class="lead">سجّل بياناتك وبيطلع لك كود خصم خاص فيك، شاركه مع متابعينك.</p>
+    <form id="f" autocomplete="off">
+      <label for="name">الاسم</label>
+      <input id="name" required placeholder="مثال: سالم عيسى">
+      <label for="insta">حساب إنستغرام أو تيك توك</label>
+      <input id="insta" class="ltr" placeholder="@username">
+      <label for="phone">رقم الجوال</label>
+      <input id="phone" class="ltr" inputmode="tel" placeholder="05XXXXXXXX">
+      <label for="letters">الحروف اللي تبيها في الكود (إنجليزي)</label>
+      <input id="letters" class="ltr" required maxlength="6" placeholder="SE">
+      <p class="hint">من 2 إلى 6 حروف، مثل أول حروف اسمك. بنضيف عليها أرقام وحروف عشان يصير الكود خاص فيك.</p>
+      <div class="err" id="err"></div>
+      <button class="btn" type="submit">أنشئ كودي</button>
+    </form>
+  </div>
+
+  <div class="card" id="result">
+    <h1>كودك جاهز 🎉</h1>
+    <p class="lead" style="margin-bottom:0">شارك هذا الكود مع متابعينك. يدخلونه في الموقع وتنزل الأسعار مباشرة.</p>
+    <div class="code" id="code"></div>
+    <button class="btn" id="copy" type="button">نسخ الكود</button>
+    <button class="btn line" id="copyLink" type="button">نسخ رابط الموقع مع الكود</button>
+    <p class="share" id="link"></p>
+    <a class="btn line" id="send" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" fill="currentColor"><path d="M16.04 3C9.37 3 4 8.32 4 14.93c0 2.36.65 4.55 1.78 6.43L4 29l7.9-1.74a12.6 12.6 0 0 0 4.14.71h.01c6.67 0 12.04-5.32 12.04-11.93C28.09 8.43 22.7 3 16.04 3Zm0 21.66h-.01a10.6 10.6 0 0 1-5.4-1.48l-.39-.23-4.39.97 1-4.26-.25-.4a9.86 9.86 0 0 1-1.55-5.33C5.05 9.4 9.97 4.6 16.04 4.6c4.93 0 9.91 4.74 9.91 10.33 0 5.6-4.9 9.73-9.91 9.73Z"/></svg>أرسل الكود لفريقنا لتفعيله</a>
+    <p class="ok" id="ok"></p>
+  </div>
+  <p class="foot">صفحة خاصة بشركاء The Happiest Moments</p>
+</div>
+<script>
+// ===== THM discount codes (shared logic) =====
+const THM = (() => {
+  const S = '848cfb1ab0a80988bfe567dc1357c0ca';
+  const TIERS = [10, 15, 20];
+  const A = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+  // Fixed codes you set by hand, e.g. 'SE': 20  (code: percent)
+  const FIXED = {};
+  let keyP = null;
+  const key = () => keyP || (keyP = crypto.subtle.importKey('raw', new TextEncoder().encode(S), {name:'HMAC', hash:'SHA-256'}, false, ['sign']));
+  async function sig(base, t){
+    const mac = new Uint8Array(await crypto.subtle.sign('HMAC', await key(), new TextEncoder().encode(base + '|' + t)));
+    return A[mac[0] % A.length] + A[mac[1] % A.length] + A[mac[2] % A.length];
+  }
+  const norm = c => String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  async function check(code){
+    const c = norm(code);
+    if (!c) return null;
+    if (FIXED[c]) return {code:c, pct:FIXED[c]};
+    const m = c.match(/^([A-Z]{2,6})(\d{2})([A-Z0-9]{3})$/);
+    if (!m) return null;
+    for (const t of TIERS){ if (await sig(m[1] + m[2], t) === m[3]) return {code:c, pct:t}; }
+    return null;
+  }
+  async function make(letters, pct){
+    const L = norm(letters).replace(/[^A-Z]/g, '').slice(0, 6);
+    if (L.length < 2 || !TIERS.includes(pct)) return null;
+    const n = String(Math.floor(Math.random() * 90) + 10);
+    return L + n + await sig(L + n, pct);
+  }
+  return {check, make, norm};
+})();
+
+</script>
+<script>
+{
+  const LINKS = {"p2eju1paGB":10,"MnLI2NAZVU":15,"jmYBMDRH1G":20};
+  const pct = LINKS[new URLSearchParams(location.search).get('t')];
+  const $ = id => document.getElementById(id);
+  if (!pct) { $('locked').hidden = false; }
+  else {
+    $('formCard').hidden = false;
+    $('f').addEventListener('submit', async e => {
+      e.preventDefault();
+      const letters = $('letters').value.toUpperCase().replace(/[^A-Z]/g, '');
+      if (letters.length < 2){ $('err').textContent = 'اكتب حرفين إنجليزي على الأقل.'; return; }
+      const code = await THM.make(letters, pct);
+      if (!code){ $('err').textContent = 'صار خطأ، حاول مرة ثانية.'; return; }
+      const link = 'https://happiestmoments.ae/?code=' + code;
+      $('code').textContent = code; $('link').textContent = link;
+      const msg = 'مرحباً فريق The Happiest Moments، هذا كود الخصم الخاص فيني:\nالكود: ' + code + '\nالاسم: ' + $('name').value + '\nالحساب: ' + ($('insta').value || '-') + '\nالجوال: ' + ($('phone').value || '-');
+      $('send').href = 'https://wa.me/971504895958?text=' + encodeURIComponent(msg);
+      $('formCard').hidden = true; $('result').classList.add('show');
+      try { localStorage.setItem('thm_partner_code', code); } catch (e) {}
+    });
+    const copy = (txt, label) => navigator.clipboard.writeText(txt).then(() => $('ok').textContent = label, () => $('ok').textContent = 'انسخه يدوياً: ' + txt);
+    $('copy').addEventListener('click', () => copy($('code').textContent, 'تم نسخ الكود ✓'));
+    $('copyLink').addEventListener('click', () => copy($('link').textContent, 'تم نسخ الرابط ✓'));
+  }
+}
+</script>
+</body>
+</html>

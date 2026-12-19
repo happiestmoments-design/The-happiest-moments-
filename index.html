@@ -195,9 +195,36 @@ footer a:hover{color:var(--gold2)}
 .f-row svg{width:18px;height:18px;color:var(--gold);flex:none}
 .f-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:13px;color:#8d8170}
 
-.wa-float{position:fixed;bottom:20px;left:20px;z-index:60;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:var(--night);color:var(--gold2);border:1px solid rgba(201,162,90,.55);box-shadow:0 14px 30px -10px rgba(0,0,0,.55);transition:transform .3s}
+.wa-float{position:fixed;bottom:20px;right:20px;z-index:60;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:var(--night);color:var(--gold2);border:1px solid rgba(201,162,90,.55);box-shadow:0 14px 30px -10px rgba(0,0,0,.55);transition:transform .3s}
 .wa-float:hover{transform:scale(1.06)}
 .wa-float svg{width:26px;height:26px}
+
+
+/* ===== discount code widget ===== */
+#promo{position:fixed;left:18px;bottom:18px;z-index:70;font-family:var(--ar-body);opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .5s,transform .5s}
+#promo.show{opacity:1;transform:none;pointer-events:auto}
+#promoPill{display:inline-flex;align-items:center;gap:9px;min-height:50px;padding:0 18px;border-radius:999px;background:var(--night);color:var(--gold2);border:1px solid rgba(201,162,90,.6);box-shadow:0 14px 30px -10px rgba(0,0,0,.55);font-size:15px;font-weight:500}
+#promoPill svg{width:20px;height:20px}
+#promoPill b{color:#fff;font-weight:500}
+#promoCard{display:none;width:min(330px,calc(100vw - 36px));background:linear-gradient(160deg,#1b150e,#0f0c09);color:#efe5d3;border:1px solid rgba(201,162,90,.45);border-radius:22px;padding:20px 20px 18px;box-shadow:0 30px 60px -20px rgba(0,0,0,.75);position:relative}
+#promo.open #promoCard{display:block}
+#promo.open #promoPill{display:none}
+#promoCard h4{font:600 22px/1.3 var(--ar-head);color:#fff;margin:0 0 4px;display:flex;align-items:center;gap:10px}
+#promoCard h4 svg{width:22px;height:22px;color:var(--gold2)}
+#promoCard p{font-size:14px;color:#c8bba6;margin-bottom:14px;line-height:1.6}
+#promoForm{display:flex;gap:8px}
+#promoInput{flex:1;min-width:0;height:48px;border-radius:14px;border:1px solid rgba(201,162,90,.45);background:#0b0907;color:#fff;font:500 16px/1 var(--ar-body);padding:0 14px;letter-spacing:.08em;text-transform:uppercase;direction:ltr;text-align:center}
+#promoInput:focus{outline:none;border-color:var(--gold2)}
+#promoForm .btn{min-height:48px;padding:0 18px}
+#promoMsg{min-height:22px;font-size:14px;margin-top:10px}
+#promoMsg.ok{color:#9fd69b}#promoMsg.err{color:#f0a3a3}
+#promoClose{position:absolute;top:10px;left:10px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#bfb29c}
+#promoClose:hover{background:rgba(255,255,255,.06)}
+#promoRemove{font-size:13px;color:#bfb29c;text-decoration:underline;margin-top:4px}
+.price .was{display:block;font:400 15px/1.4 var(--ar-body);color:#9b8f7f;text-decoration:line-through}
+.price .off{display:inline-block;margin-inline-start:8px;font:500 12px/1 var(--ar-body);padding:5px 8px;border-radius:999px;background:var(--sold);color:#fff;vertical-align:middle}
+.disc-bar{display:none;background:linear-gradient(90deg,#8c6a2a,#e2c48a,#8c6a2a);color:#1b1712;text-align:center;font-size:14px;font-weight:500;padding:8px 14px}
+body.has-code .disc-bar{display:block}
 
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation-duration:.01s!important}.rv{opacity:1;transform:none}}
 </style>
@@ -223,6 +250,7 @@ footer a:hover{color:var(--gold2)}
   <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5v14l11-7Z"/></symbol>
   <symbol id="i-sound" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M4 9h4l5-4v14l-5-4H4ZM16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></symbol>
   <symbol id="i-mute" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M4 9h4l5-4v14l-5-4H4ZM17 9l5 6M22 9l-5 6"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8Z"/><circle cx="7.5" cy="8.5" r="1.6"/></g></symbol>
   <symbol id="i-bell" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M6 16V11a6 6 0 0112 0v5l1.5 2h-15ZM10 20.5a2 2 0 004 0"/></symbol>
   <!-- feature icons, same thin gold line language as the logo -->
   <symbol id="f-sun" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M14 30a10 10 0 0120 0M6 30h36M24 10v6M13 14l3.5 4.5M35 14l-3.5 4.5M7 21l5 2.5M41 21l-5 2.5M16 35h16M20 39h8"/></g></symbol>
@@ -246,6 +274,7 @@ footer a:hover{color:var(--gold2)}
 </div>
 
 <div class="ann"><b>قريباً: عطر نوماس الجديد</b> · كن أول من يجرّبه</div>
+<div class="disc-bar" id="discBar"></div>
 
 <header id="hdr">
   <div class="wrap nav">
@@ -260,7 +289,7 @@ footer a:hover{color:var(--gold2)}
       <a href="#story">حكايتنا</a>
     </nav>
     <div class="nav-end">
-      <a class="icon-btn" href="https://wa.me/971504895958?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%B9%D8%B7%D9%88%D8%B1%20The%20Happiest%20Moments." target="_blank" rel="noopener" aria-label="واتساب"><svg><use href="#i-wa"/></svg></a>
+      <a class="icon-btn" href="https://wa.me/971504895958?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%B9%D8%B7%D9%88%D8%B1%20The%20Happiest%20Moments." data-wa="gen" target="_blank" rel="noopener" aria-label="واتساب"><svg><use href="#i-wa"/></svg></a>
       <button class="icon-btn" id="menuBtn" type="button" aria-label="القائمة"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
     </div>
   </div>
@@ -315,8 +344,8 @@ footer a:hover{color:var(--gold2)}
             <span class="chip"><img src="data:image/webp;base64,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" alt="">Nooré</span>
           </div>
           <div class="foot">
-            <p class="price">500 درهم<small>شامل البوكس الحصري</small></p>
-            <a href="https://wa.me/971504895958?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%B7%D9%84%D8%A8%20%D8%A7%D9%84%D8%A8%D9%88%D9%83%D8%B3%20%D8%A7%D9%84%D8%AD%D8%B5%D8%B1%D9%8A%20%28Eterna%20%D9%88Noor%C3%A9%29%20%D8%A8%D8%B3%D8%B9%D8%B1%20500%20%D8%AF%D8%B1%D9%87%D9%85." target="_blank" rel="noopener" class="btn btn-gold"><svg><use href="#i-wa"/></svg>اطلب عبر الواتساب</a>
+            <p class="price" data-price="500" data-note="شامل البوكس الحصري">500 درهم<small>شامل البوكس الحصري</small></p>
+            <a href="https://wa.me/971504895958?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%B7%D9%84%D8%A8%20%D8%A7%D9%84%D8%A8%D9%88%D9%83%D8%B3%20%D8%A7%D9%84%D8%AD%D8%B5%D8%B1%D9%8A%20%28Eterna%20%D9%88Noor%C3%A9%29%20%D8%A8%D8%B3%D8%B9%D8%B1%20500%20%D8%AF%D8%B1%D9%87%D9%85." data-wa="box" target="_blank" rel="noopener" class="btn btn-gold"><svg><use href="#i-wa"/></svg>اطلب عبر الواتساب</a>
           </div>
         </div>
       </article>
@@ -334,8 +363,8 @@ footer a:hover{color:var(--gold2)}
           <p class="desc">انتعاش الفواكه، ودفء المسك والعنبر. معطر الجسم زقرت بحجمه الكامل مع عطر الجيب ليرافقك أينما كنت.</p>
           <div class="chips"><span class="chip">معطر الجسم 100 مل</span><span class="chip">عطر الجيب 15 مل</span></div>
           <div class="foot">
-            <p class="price">175 درهم<small>معطر الجسم + عطر الجيب</small></p>
-            <a href="https://wa.me/971504895958?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%B7%D9%84%D8%A8%20%D8%A8%D9%88%D9%83%D8%B3%20%D8%B2%D9%82%D8%B1%D8%AA%20%28%D9%85%D8%B9%D8%B7%D8%B1%20%D8%A7%D9%84%D8%AC%D8%B3%D9%85%20100%20%D9%85%D9%84%20%2B%20%D8%B9%D8%B7%D8%B1%20%D8%A7%D9%84%D8%AC%D9%8A%D8%A8%2015%20%D9%85%D9%84%29%20%D8%A8%D8%B3%D8%B9%D8%B1%20175%20%D8%AF%D8%B1%D9%87%D9%85." target="_blank" rel="noopener" class="btn btn-gold"><svg><use href="#i-wa"/></svg>اطلب عبر الواتساب</a>
+            <p class="price" data-price="175" data-note="معطر الجسم + عطر الجيب">175 درهم<small>معطر الجسم + عطر الجيب</small></p>
+            <a href="https://wa.me/971504895958?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%B7%D9%84%D8%A8%20%D8%A8%D9%88%D9%83%D8%B3%20%D8%B2%D9%82%D8%B1%D8%AA%20%28%D9%85%D8%B9%D8%B7%D8%B1%20%D8%A7%D9%84%D8%AC%D8%B3%D9%85%20100%20%D9%85%D9%84%20%2B%20%D8%B9%D8%B7%D8%B1%20%D8%A7%D9%84%D8%AC%D9%8A%D8%A8%2015%20%D9%85%D9%84%29%20%D8%A8%D8%B3%D8%B9%D8%B1%20175%20%D8%AF%D8%B1%D9%87%D9%85." data-wa="zbox" target="_blank" rel="noopener" class="btn btn-gold"><svg><use href="#i-wa"/></svg>اطلب عبر الواتساب</a>
           </div>
         </div>
       </article>
@@ -353,7 +382,7 @@ footer a:hover{color:var(--gold2)}
           <p class="desc">فلسفة عطرية تمنحك فخامة الانتعاش اليومي على كامل الجسم والشعر والملابس دون ثقل.</p>
           <div class="foot">
             <p class="price"><s>150 درهم</s><small>غير متوفر حالياً</small></p>
-            <a href="https://wa.me/971504895958?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A3%D9%86%20%D8%AA%D8%A8%D9%84%D8%BA%D9%88%D9%86%D9%8A%20%D8%B9%D9%86%D8%AF%20%D8%AA%D9%88%D9%81%D9%91%D8%B1%20%D9%85%D8%B9%D8%B7%D8%B1%20%D8%A7%D9%84%D8%AC%D8%B3%D9%85%20%D8%B2%D9%82%D8%B1%D8%AA%20%D9%85%D9%86%20%D8%AC%D8%AF%D9%8A%D8%AF." target="_blank" rel="noopener" class="btn btn-line"><svg><use href="#i-bell"/></svg>أبلغني عند التوفّر</a>
+            <a href="https://wa.me/971504895958?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A3%D9%86%20%D8%AA%D8%A8%D9%84%D8%BA%D9%88%D9%86%D9%8A%20%D8%B9%D9%86%D8%AF%20%D8%AA%D9%88%D9%81%D9%91%D8%B1%20%D9%85%D8%B9%D8%B7%D8%B1%20%D8%A7%D9%84%D8%AC%D8%B3%D9%85%20%D8%B2%D9%82%D8%B1%D8%AA%20%D9%85%D9%86%20%D8%AC%D8%AF%D9%8A%D8%AF." data-wa="zgart" target="_blank" rel="noopener" class="btn btn-line"><svg><use href="#i-bell"/></svg>أبلغني عند التوفّر</a>
           </div>
         </div>
       </article>
@@ -371,7 +400,7 @@ footer a:hover{color:var(--gold2)}
           <p class="desc">من جبال شامخة، وبحر لا ينتهي، وأرض تنبض بالحياة، وُلد عطر يرافقك في أسعد لحظاتك.</p>
           <div class="foot">
             <p class="price"><s>175 درهم</s><small>غير متوفر حالياً</small></p>
-            <a href="https://wa.me/971504895958?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A3%D9%86%20%D8%AA%D8%A8%D9%84%D8%BA%D9%88%D9%86%D9%8A%20%D8%B9%D9%86%D8%AF%20%D8%AA%D9%88%D9%81%D9%91%D8%B1%20%D9%85%D8%B9%D8%B7%D8%B1%20%D8%A7%D9%84%D8%AC%D8%B3%D9%85%20%D9%86%D9%88%D9%85%D8%A7%D8%B3%20%D9%85%D9%86%20%D8%AC%D8%AF%D9%8A%D8%AF." target="_blank" rel="noopener" class="btn btn-line"><svg><use href="#i-bell"/></svg>أبلغني عند التوفّر</a>
+            <a href="https://wa.me/971504895958?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A3%D9%86%20%D8%AA%D8%A8%D9%84%D8%BA%D9%88%D9%86%D9%8A%20%D8%B9%D9%86%D8%AF%20%D8%AA%D9%88%D9%81%D9%91%D8%B1%20%D9%85%D8%B9%D8%B7%D8%B1%20%D8%A7%D9%84%D8%AC%D8%B3%D9%85%20%D9%86%D9%88%D9%85%D8%A7%D8%B3%20%D9%85%D9%86%20%D8%AC%D8%AF%D9%8A%D8%AF." data-wa="nomasold" target="_blank" rel="noopener" class="btn btn-line"><svg><use href="#i-bell"/></svg>أبلغني عند التوفّر</a>
           </div>
         </div>
       </article>
@@ -400,7 +429,7 @@ footer a:hover{color:var(--gold2)}
       <p class="nomas-en">NOMAS</p>
       <p class="poem"><span>حين يحلّ الشتاء في كلباء…</span><span>ويشتعل دفء العنبر…</span><span>عطرٌ جديد، يحمل أجمل لحظاتك.</span></p>
       <div class="cta">
-        <a href="https://wa.me/971504895958?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%AA%D8%B3%D8%AC%D9%8A%D9%84%20%D8%A7%D9%87%D8%AA%D9%85%D8%A7%D9%85%D9%8A%20%D8%A8%D8%B9%D8%B7%D8%B1%20%D9%86%D9%88%D9%85%D8%A7%D8%B3%20%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%D8%8C%20%D8%A3%D8%A8%D9%84%D8%BA%D9%88%D9%86%D9%8A%20%D8%A3%D9%88%D9%84%20%D9%85%D8%A7%20%D9%8A%D9%86%D8%B7%D9%84%D9%82." target="_blank" rel="noopener" class="btn btn-gold"><svg><use href="#i-bell"/></svg>سجّل اهتمامك</a>
+        <a href="https://wa.me/971504895958?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%AA%D8%B3%D8%AC%D9%8A%D9%84%20%D8%A7%D9%87%D8%AA%D9%85%D8%A7%D9%85%D9%8A%20%D8%A8%D8%B9%D8%B7%D8%B1%20%D9%86%D9%88%D9%85%D8%A7%D8%B3%20%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%D8%8C%20%D8%A3%D8%A8%D9%84%D8%BA%D9%88%D9%86%D9%8A%20%D8%A3%D9%88%D9%84%20%D9%85%D8%A7%20%D9%8A%D9%86%D8%B7%D9%84%D9%82." data-wa="nomas" target="_blank" rel="noopener" class="btn btn-gold"><svg><use href="#i-bell"/></svg>سجّل اهتمامك</a>
         <button type="button" class="btn btn-line" id="replay"><svg><use href="#i-play"/></svg>شاهد التشويقة كاملة</button>
       </div>
     </div>
@@ -435,7 +464,7 @@ footer a:hover{color:var(--gold2)}
       <div>
         <h4>تواصل معنا</h4>
         <ul>
-          <li><a class="f-row" href="https://wa.me/971504895958?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%B9%D8%B7%D9%88%D8%B1%20The%20Happiest%20Moments." target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><span dir="ltr">0504895958</span></a></li>
+          <li><a class="f-row" href="https://wa.me/971504895958?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%B9%D8%B7%D9%88%D8%B1%20The%20Happiest%20Moments." data-wa="gen" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><span dir="ltr">0504895958</span></a></li>
           <li><a class="f-row" href="https://www.instagram.com/happiestmoments.ae" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1"/></svg><span dir="ltr">@happiestmoments.ae</span></a></li>
           <li><a class="f-row" href="mailto:info@happiestmoments.ae"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span dir="ltr">info@happiestmoments.ae</span></a></li>
         </ul>
@@ -445,8 +474,52 @@ footer a:hover{color:var(--gold2)}
   </div>
 </footer>
 
-<a class="wa-float" href="https://wa.me/971504895958?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%B9%D8%B7%D9%88%D8%B1%20The%20Happiest%20Moments." target="_blank" rel="noopener" aria-label="تواصل عبر واتساب"><svg><use href="#i-wa"/></svg></a>
+<div id="promo" aria-live="polite">
+  <button id="promoPill" type="button"><svg><use href="#i-tag"/></svg><span id="promoPillText">عندك كود خصم؟</span></button>
+  <div id="promoCard" role="dialog" aria-label="كود الخصم">
+    <button id="promoClose" type="button" aria-label="إغلاق"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    <h4><svg><use href="#i-tag"/></svg>كود الخصم</h4>
+    <p id="promoLead">أدخل كود الخصم وبتتحدّث الأسعار مباشرة.</p>
+    <form id="promoForm" autocomplete="off"><input id="promoInput" name="code" placeholder="CODE" maxlength="16" aria-label="كود الخصم"><button class="btn btn-gold" type="submit">تطبيق</button></form>
+    <div id="promoMsg"></div>
+    <button id="promoRemove" type="button" hidden>إزالة الكود</button>
+  </div>
+</div>
+<a class="wa-float" href="https://wa.me/971504895958?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%B9%D8%B7%D9%88%D8%B1%20The%20Happiest%20Moments." data-wa="gen" target="_blank" rel="noopener" aria-label="تواصل عبر واتساب"><svg><use href="#i-wa"/></svg></a>
 
+<script>
+// ===== THM discount codes (shared logic) =====
+const THM = (() => {
+  const S = '848cfb1ab0a80988bfe567dc1357c0ca';
+  const TIERS = [10, 15, 20];
+  const A = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+  // Fixed codes you set by hand, e.g. 'SE': 20  (code: percent)
+  const FIXED = {};
+  let keyP = null;
+  const key = () => keyP || (keyP = crypto.subtle.importKey('raw', new TextEncoder().encode(S), {name:'HMAC', hash:'SHA-256'}, false, ['sign']));
+  async function sig(base, t){
+    const mac = new Uint8Array(await crypto.subtle.sign('HMAC', await key(), new TextEncoder().encode(base + '|' + t)));
+    return A[mac[0] % A.length] + A[mac[1] % A.length] + A[mac[2] % A.length];
+  }
+  const norm = c => String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  async function check(code){
+    const c = norm(code);
+    if (!c) return null;
+    if (FIXED[c]) return {code:c, pct:FIXED[c]};
+    const m = c.match(/^([A-Z]{2,6})(\d{2})([A-Z0-9]{3})$/);
+    if (!m) return null;
+    for (const t of TIERS){ if (await sig(m[1] + m[2], t) === m[3]) return {code:c, pct:t}; }
+    return null;
+  }
+  async function make(letters, pct){
+    const L = norm(letters).replace(/[^A-Z]/g, '').slice(0, 6);
+    if (L.length < 2 || !TIERS.includes(pct)) return null;
+    const n = String(Math.floor(Math.random() * 90) + 10);
+    return L + n + await sig(L + n, pct);
+  }
+  return {check, make, norm};
+})();
+</script>
 <script>
 {
   // header + menu
@@ -496,6 +569,7 @@ footer a:hover{color:var(--gold2)}
     intro.classList.add('hide'); document.body.classList.remove('lock');
     try { sessionStorage.setItem('thm_intro_v2', '1'); } catch (e) {}
     soonPlay();
+    setTimeout(showPromo, 700);
   }
   iv.addEventListener('timeupdate', () => { if (iv.duration) bar.style.width = (iv.currentTime / iv.duration * 100) + '%'; });
   iv.addEventListener('ended', closeIntro);
@@ -512,8 +586,84 @@ footer a:hover{color:var(--gold2)}
   soonObs.observe(soonVid);
   sSnd.addEventListener('click', () => { soonVid.muted = !soonVid.muted; setSoundIcon(sSnd, !soonVid.muted); soonVid.play().catch(()=>{}); });
 
+
+  // ===== discount codes =====
+  const NUM = '971504895958';
+  const PROD = {
+    box:  {name:'البوكس الحصري (Eterna وNooré)', price:500},
+    zbox: {name:'بوكس زقرت (معطر الجسم 100 مل + عطر الجيب 15 مل)', price:175}
+  };
+  const BASE = {
+    zgart:'مرحباً، أرغب أن تبلغوني عند توفّر معطر الجسم زقرت من جديد.',
+    nomasold:'مرحباً، أرغب أن تبلغوني عند توفّر معطر الجسم نوماس من جديد.',
+    nomas:'مرحباً، أرغب بتسجيل اهتمامي بعطر نوماس الجديد، أبلغوني أول ما ينطلق.',
+    gen:'مرحباً، أرغب بالاستفسار عن عطور The Happiest Moments.'
+  };
+  let applied = null;
+  const fmt = n => (Math.round(n * 100) / 100).toString();
+  const waHref = msg => 'https://wa.me/' + NUM + '?text=' + encodeURIComponent(msg);
+  function render(){
+    document.body.classList.toggle('has-code', !!applied);
+    document.querySelectorAll('.price[data-price]').forEach(el => {
+      const p = +el.dataset.price, note = el.dataset.note;
+      el.textContent = '';
+      if (applied){
+        const was = document.createElement('span'); was.className = 'was'; was.textContent = p + ' درهم'; el.appendChild(was);
+        el.appendChild(document.createTextNode(fmt(p * (100 - applied.pct) / 100) + ' درهم'));
+        const off = document.createElement('span'); off.className = 'off'; off.textContent = '-' + applied.pct + '%'; el.appendChild(off);
+      } else {
+        el.appendChild(document.createTextNode(p + ' درهم'));
+      }
+      const sm = document.createElement('small'); sm.textContent = note; el.appendChild(sm);
+    });
+    document.querySelectorAll('[data-wa]').forEach(a => {
+      const k = a.dataset.wa; let msg;
+      if (PROD[k]){
+        const pr = PROD[k];
+        msg = applied
+          ? 'مرحباً، أرغب بطلب ' + pr.name + ' بسعر ' + fmt(pr.price * (100 - applied.pct) / 100) + ' درهم بعد خصم ' + applied.pct + '% (كود الخصم: ' + applied.code + ').'
+          : 'مرحباً، أرغب بطلب ' + pr.name + ' بسعر ' + pr.price + ' درهم.';
+      } else {
+        msg = BASE[k] || BASE.gen;
+        if (applied && k === 'gen') msg += ' (كود الخصم: ' + applied.code + ')';
+      }
+      a.href = waHref(msg);
+    });
+    const bar = document.getElementById('discBar');
+    bar.textContent = applied ? 'تم تطبيق كود الخصم ' + applied.code + ': خصم ' + applied.pct + '% على المنتجات المتوفرة' : '';
+    document.getElementById('promoPillText').textContent = applied ? 'الكود ' + applied.code + ' · خصم ' + applied.pct + '%' : 'عندك كود خصم؟';
+    document.getElementById('promoRemove').hidden = !applied;
+  }
+  const promo = document.getElementById('promo');
+  const pIn = document.getElementById('promoInput'), pMsg = document.getElementById('promoMsg');
+  async function applyCode(raw, quiet){
+    const r = await THM.check(raw);
+    if (!r){ if (!quiet){ pMsg.className = 'err'; pMsg.textContent = 'الكود غير صحيح، تأكد منه وحاول مرة ثانية.'; } return false; }
+    applied = r;
+    try { localStorage.setItem('thm_code', r.code); } catch (e) {}
+    pMsg.className = 'ok'; pMsg.textContent = 'تم! خصم ' + r.pct + '% صار على الأسعار.';
+    pIn.value = r.code; render();
+    return true;
+  }
+  document.getElementById('promoForm').addEventListener('submit', e => { e.preventDefault(); applyCode(pIn.value).then(ok => { if (ok) setTimeout(() => promo.classList.remove('open'), 1600); }); });
+  document.getElementById('promoPill').addEventListener('click', () => { promo.classList.add('open'); pIn.focus(); });
+  document.getElementById('promoClose').addEventListener('click', () => promo.classList.remove('open'));
+  document.getElementById('promoRemove').addEventListener('click', () => { applied = null; try { localStorage.removeItem('thm_code'); } catch (e) {} pIn.value = ''; pMsg.textContent = ''; render(); });
+  function showPromo(){
+    if (promo.classList.contains('show')) return;
+    promo.classList.add('show');
+    let first = true; try { first = !localStorage.getItem('thm_promo_seen'); localStorage.setItem('thm_promo_seen', '1'); } catch (e) {}
+    if (first && !applied) setTimeout(() => promo.classList.add('open'), 600);
+  }
+  (async () => {
+    let start = new URLSearchParams(location.search).get('code');
+    if (!start){ try { start = localStorage.getItem('thm_code'); } catch (e) {} }
+    if (start) await applyCode(start, true);
+    render();
+  })();
+
   let seen = false; try { seen = sessionStorage.getItem('thm_intro_v2') === '1'; } catch (e) {}
-  if (seen || !vidUrl){ intro.classList.add('hide'); document.body.classList.remove('lock'); } else { openIntro(false); }
+  if (seen || !vidUrl){ intro.classList.add('hide'); document.body.classList.remove('lock'); setTimeout(showPromo, 900); } else { openIntro(false); }
 }
 </script>
 </body>

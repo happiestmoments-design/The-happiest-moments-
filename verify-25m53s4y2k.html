@@ -17,6 +17,15 @@ input{flex:1;min-width:0;height:52px;border-radius:14px;border:1px solid rgba(20
 button{height:52px;padding:0 20px;border:0;border-radius:14px;background:linear-gradient(135deg,#9c7a3c,#e2c48a);color:#1b1712;font:500 16px/1 'Tajawal',sans-serif;cursor:pointer}
 #out{margin-top:22px;text-align:center;font-size:20px;min-height:60px}
 .good{color:#9fd69b}.bad{color:#f0a3a3}
+.wide{width:100%;margin-top:14px;height:56px;font-size:18px;font-weight:700}
+#actMsg{margin-top:10px;text-align:center;min-height:24px}
+#setup{margin-top:22px;padding-top:18px;border-top:1px solid rgba(201,162,90,.25)}
+h2{font:700 21px/1.4 'El Messiri',serif;color:#fff;text-align:center;margin-bottom:6px}
+ol{padding-inline-start:20px;font-size:15px;color:#d8c9ae;margin-bottom:14px}ol a{color:#e2c48a}
+details{margin-top:26px;font-size:15px}summary{cursor:pointer;color:#e2c48a}
+.row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(201,162,90,.15);direction:ltr}
+.row button{height:34px;padding:0 12px;font-size:13px;background:none;border:1px solid #6b3b3b;color:#f0a3a3}
+.link{display:block;margin:18px auto 0;background:none;height:auto;color:#7d7262;font-size:13px;text-decoration:underline}
 .big{display:block;font:700 54px/1.1 'El Messiri',serif;color:#e2c48a;margin-top:6px}
 </style>
 </head>
@@ -27,9 +36,25 @@ button{height:52px;padding:0 20px;border:0;border-radius:14px;background:linear-
   <form id="f"><input id="c" placeholder="CODE" autocomplete="off"><button>تحقق</button></form>
   <div id="out"></div>
   <h1 style="margin-top:34px">تفعيل كود خاص</h1>
-  <p class="lead">لما يطلب معلن تفعيل كود خاص، حط الكود ورقم المرجع من رسالته، وبيطلع لك السطر اللي تضيفه في ملف codes.json.</p>
+  <p class="lead">لما يطلب معلن تفعيل كود خاص، حط الكود ورقم المرجع من رسالته واضغط تحقق، وبعدها "فعّل الآن".</p>
   <form id="f2"><input id="c2" placeholder="CODE" autocomplete="off"><input id="r2" placeholder="REF" autocomplete="off" style="max-width:110px"><button>تحقق</button></form>
   <div id="out2"></div>
+  <button id="act" class="wide" type="button" hidden>فعّل الآن</button>
+  <div id="actMsg"></div>
+  <div id="setup" hidden>
+    <h2>ربط الصفحة بالموقع (مرة وحدة بس)</h2>
+    <p class="lead">عشان زر التفعيل يقدر يحدّث الأكواد في الموقع، يحتاج مفتاح من GitHub. تسويه مرة وحدة على هذا الجهاز وبعدها التفعيل بضغطة.</p>
+    <ol>
+      <li>افتح <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">صفحة إنشاء مفتاح في GitHub</a>.</li>
+      <li>في Repository access اختر Only select repositories وحدد ريبو الموقع The-happiest-moments-.</li>
+      <li>في Permissions، خلّ Contents على Read and write.</li>
+      <li>اضغط Generate token وانسخ المفتاح والصقه هنا.</li>
+    </ol>
+    <input id="tok" placeholder="github_pat_..." autocomplete="off" style="font:400 15px/1 monospace;letter-spacing:0;text-transform:none;width:100%">
+    <button id="saveTok" class="wide" type="button">احفظ وفعّل</button>
+  </div>
+  <details id="listBox"><summary>الأكواد المفعّلة</summary><div id="list"></div></details>
+  <button id="forget" class="link" type="button">إلغاء ربط هذا الجهاز</button>
 </div>
 <script>
 // ===== THM discount codes (shared logic) =====
@@ -128,9 +153,77 @@ const THM = (() => {
     const code = THM.norm(document.getElementById('c2').value), p = await THM.refPct(code, document.getElementById('r2').value);
     out2.textContent = '';
     const line = document.createElement('div');
-    if (p){ line.className = 'good'; line.textContent = 'الطلب صحيح ✓ نسبة المعلن ' + p + '%. أضف هذا السطر في codes.json:'; const pre = document.createElement('code'); pre.textContent = '"' + code + '": ' + p; pre.style.cssText = 'display:block;direction:ltr;margin-top:10px;padding:12px;border-radius:12px;background:#0b0907;color:#fff;font-size:18px'; out2.append(line, pre); }
+    pending = null; act.hidden = true; actMsg.textContent = '';
+    if (p){ line.className = 'good'; line.textContent = 'الطلب صحيح ✓ الكود ' + code + ' بنسبة ' + p + '%'; out2.append(line); pending = {code, p}; act.hidden = false; }
     else { line.className = 'bad'; line.textContent = 'رقم المرجع ما يطابق الكود ✗'; out2.append(line); }
   });
+  // ===== one-tap activation: writes codes.json in the site repo via GitHub API =====
+  const REPO = 'happiestmoments-design/The-happiest-moments-', FILE = 'codes.json';
+  const API = 'https://api.github.com/repos/' + REPO + '/contents/' + FILE;
+  const act = document.getElementById('act'), actMsg = document.getElementById('actMsg'), setup = document.getElementById('setup');
+  let pending = null;
+  const tok = () => { try { return localStorage.getItem('thm_gh') || ''; } catch (e) { return ''; } };
+  const say = (t, ok) => { actMsg.className = ok ? 'good' : 'bad'; actMsg.textContent = t; };
+  const b64 = str => btoa(unescape(encodeURIComponent(str)));
+  async function readCodes(){
+    const r = await fetch(API + '?ref=main&t=' + Date.now(), {headers:{Authorization:'Bearer ' + tok(), Accept:'application/vnd.github+json'}, cache:'no-store'});
+    if (r.status === 401 || r.status === 403) throw new Error('auth');
+    if (r.status === 404) return {codes:{}, sha:null};
+    if (!r.ok) throw new Error('read');
+    const j = await r.json();
+    return {codes: JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\n/g, '')))) || '{}'), sha:j.sha};
+  }
+  async function writeCodes(codes, sha, msg){
+    const body = {message: msg, content: b64(JSON.stringify(codes, null, 2) + '\n'), branch:'main'}; if (sha) body.sha = sha;
+    const r = await fetch(API, {method:'PUT', headers:{Authorization:'Bearer ' + tok(), Accept:'application/vnd.github+json', 'Content-Type':'application/json'}, body:JSON.stringify(body)});
+    if (r.status === 401 || r.status === 403) throw new Error('auth');
+    if (!r.ok) throw new Error('write');
+  }
+  async function change(fn, msg){
+    for (let i = 0; i < 2; i++){
+      try { const {codes, sha} = await readCodes(); fn(codes); await writeCodes(codes, sha, msg); return true; }
+      catch (e){ if (e.message === 'auth') throw e; if (i) throw e; }
+    }
+  }
+  async function activate(){
+    if (!pending) return;
+    if (!tok()){ setup.hidden = false; say('اربط الصفحة أول (الخطوات تحت).', false); return; }
+    act.disabled = true; say('جاري التفعيل…', true);
+    try {
+      await change(c => { c[pending.code] = pending.p; }, 'Activate partner code ' + pending.code);
+      say('تم التفعيل ✓ الكود ' + pending.code + ' يشتغل في الموقع خلال دقيقة أو دقيقتين.', true);
+      act.hidden = true; pending = null; showList();
+    } catch (e){
+      if (e.message === 'auth'){ try { localStorage.removeItem('thm_gh'); } catch (x) {} setup.hidden = false; say('المفتاح غير صالح أو ما عنده صلاحية، سوّ مفتاح جديد.', false); }
+      else say('ما قدرنا نفعّل الحين، حاول مرة ثانية.', false);
+    }
+    act.disabled = false;
+  }
+  act.addEventListener('click', activate);
+  document.getElementById('saveTok').addEventListener('click', () => {
+    const v = document.getElementById('tok').value.trim();
+    if (!v){ return; }
+    try { localStorage.setItem('thm_gh', v); } catch (e) {}
+    document.getElementById('tok').value = ''; setup.hidden = true; activate();
+  });
+  document.getElementById('forget').addEventListener('click', () => { try { localStorage.removeItem('thm_gh'); } catch (e) {} say('تم إلغاء الربط على هذا الجهاز.', true); });
+  async function showList(){
+    const list = document.getElementById('list'); list.textContent = '';
+    if (!tok()){ list.textContent = 'اربط الصفحة أول عشان تشوف القائمة.'; return; }
+    try {
+      const {codes} = await readCodes();
+      const keys = Object.keys(codes);
+      if (!keys.length){ list.textContent = 'ما في أكواد خاصة مفعّلة.'; return; }
+      keys.forEach(k => {
+        const row = document.createElement('div'); row.className = 'row';
+        const t = document.createElement('span'); t.textContent = k + ' · ' + codes[k] + '%';
+        const del = document.createElement('button'); del.type = 'button'; del.textContent = 'إيقاف';
+        del.addEventListener('click', async () => { del.disabled = true; try { await change(c => { delete c[k]; }, 'Deactivate partner code ' + k); row.remove(); } catch (e) { del.disabled = false; } });
+        row.append(t, del); list.appendChild(row);
+      });
+    } catch (e){ list.textContent = 'ما قدرنا نجيب القائمة.'; }
+  }
+  document.getElementById('listBox').addEventListener('toggle', e => { if (e.target.open) showList(); });
 }
 </script>
 </body>

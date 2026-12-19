@@ -166,18 +166,19 @@ const THM = (() => {
   const say = (t, ok) => { actMsg.className = ok ? 'good' : 'bad'; actMsg.textContent = t; };
   const b64 = str => btoa(unescape(encodeURIComponent(str)));
   async function readCodes(){
-    const r = await fetch(API + '?ref=main&t=' + Date.now(), {headers:{Authorization:'Bearer ' + tok(), Accept:'application/vnd.github+json'}, cache:'no-store'});
-    if (r.status === 401 || r.status === 403) throw new Error('auth');
+    let r = await fetch(API + '?ref=main&t=' + Date.now(), {headers:{Authorization:'Bearer ' + tok(), Accept:'application/vnd.github+json'}});
+    if (r.status === 401) throw new Error('auth');
+    if (!r.ok) r = await fetch(API + '?ref=main&t=' + Date.now(), {headers:{Accept:'application/vnd.github+json'}});
     if (r.status === 404) return {codes:{}, sha:null};
-    if (!r.ok) throw new Error('read');
+    if (!r.ok) throw new Error('read ' + r.status);
     const j = await r.json();
     return {codes: JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\n/g, '')))) || '{}'), sha:j.sha};
   }
   async function writeCodes(codes, sha, msg){
     const body = {message: msg, content: b64(JSON.stringify(codes, null, 2) + '\n'), branch:'main'}; if (sha) body.sha = sha;
     const r = await fetch(API, {method:'PUT', headers:{Authorization:'Bearer ' + tok(), Accept:'application/vnd.github+json', 'Content-Type':'application/json'}, body:JSON.stringify(body)});
-    if (r.status === 401 || r.status === 403) throw new Error('auth');
-    if (!r.ok) throw new Error('write');
+    if (r.status === 401) throw new Error('auth');
+    if (!r.ok){ let m = ''; try { m = (await r.json()).message || ''; } catch (e) {} throw new Error('write ' + r.status + ' ' + m); }
   }
   async function change(fn, msg){
     for (let i = 0; i < 2; i++){
@@ -195,7 +196,7 @@ const THM = (() => {
       act.hidden = true; pending = null; showList();
     } catch (e){
       if (e.message === 'auth'){ try { localStorage.removeItem('thm_gh'); } catch (x) {} setup.hidden = false; say('المفتاح غير صالح أو ما عنده صلاحية، سوّ مفتاح جديد.', false); }
-      else say('ما قدرنا نفعّل الحين، حاول مرة ثانية.', false);
+      else say('ما قدرنا نفعّل الحين، حاول مرة ثانية. (' + (e.message || e) + ')', false);
     }
     act.disabled = false;
   }

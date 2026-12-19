@@ -26,6 +26,10 @@ button{height:52px;padding:0 20px;border:0;border-radius:14px;background:linear-
   <p class="lead">للفريق فقط: الصق الكود اللي وصلك في طلب الواتساب، وبيطلع لك إذا كان صحيح وكم نسبة خصمه.</p>
   <form id="f"><input id="c" placeholder="CODE" autocomplete="off"><button>تحقق</button></form>
   <div id="out"></div>
+  <h1 style="margin-top:34px">تفعيل كود خاص</h1>
+  <p class="lead">لما يطلب معلن تفعيل كود خاص، حط الكود ورقم المرجع من رسالته، وبيطلع لك السطر اللي تضيفه في ملف codes.json.</p>
+  <form id="f2"><input id="c2" placeholder="CODE" autocomplete="off"><input id="r2" placeholder="REF" autocomplete="off" style="max-width:110px"><button>تحقق</button></form>
+  <div id="out2"></div>
 </div>
 <script>
 // ===== THM discount codes (shared logic) =====
@@ -35,8 +39,10 @@ const THM = (() => {
   const A = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
   const A3 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ23456789';
   const T3 = {7:10, 8:10, 77:15, 78:15, 177:20, 178:20};
-  // Fixed codes you set by hand, e.g. 'SEA': 20  (code: percent)
+  // Hand-made / custom codes live in codes.json in the repo, e.g. {"SALEM": 20}
   const FIXED = {};
+  let loadP = null;
+  const load = () => loadP || (loadP = fetch('codes.json?v=' + Date.now(), {cache:'no-store'}).then(r => r.ok ? r.json() : {}).then(j => { for (const k in j){ const p = +j[k]; if (TIERS.includes(p)) FIXED[norm(k)] = p; } }).catch(() => {}));
   let keyP = null;
   const key = () => keyP || (keyP = crypto.subtle.importKey('raw', new TextEncoder().encode(S), {name:'HMAC', hash:'SHA-256'}, false, ['sign']));
   const mac = async s => new Uint8Array(await crypto.subtle.sign('HMAC', await key(), new TextEncoder().encode(s)));
@@ -46,6 +52,7 @@ const THM = (() => {
   async function check(code){
     const c = norm(code);
     if (!c) return null;
+    await load();
     if (FIXED[c]) return {code:c, pct:FIXED[c]};
     if (c.length === 3){ const p = await tier3(c); return p ? {code:c, pct:p} : null; }
     const raw = String(code).toUpperCase().replace(/[^A-Z0-9]/g, '');
@@ -71,6 +78,7 @@ const THM = (() => {
   async function suggest(name, pct, n = 3, skip = []){
     if (!TIERS.includes(pct)) return [];
     const W = words(name), seen = new Set(skip), out = [];
+    await load();
     const tryC = async c => { if (c.length !== 3 || seen.has(c)) return; seen.add(c); if (await tier3(c) === pct && !FIXED[c]) out.push(c); };
     const pre = [];
     const ini = W.map(w => w[0]).join('');
@@ -88,7 +96,18 @@ const THM = (() => {
     for (const f of firsts) for (const x of A3) for (const y of A3){ if (out.length >= n) return out; await tryC(f + x + y); }
     return out;
   }
-  return {check, suggest, norm, words};
+  // custom code typed by a partner: 'ok' (works now for this tier), 'pending' (needs team activation), 'taken', 'bad'
+  async function custom(code, pct){
+    const c = norm(code);
+    if (c.length < 3 || c.length > 8) return {status:'bad', code:c};
+    const r = await check(c);
+    if (r) return {status: r.pct === pct ? 'ok' : 'taken', code:c};
+    return {status:'pending', code:c};
+  }
+  // short reference so the team can see the tier of a pending code without the partner knowing it
+  async function ref(code, pct){ const m = await mac('r|' + norm(code) + '|' + pct); return A[m[0] % A.length] + A[m[1] % A.length] + A[m[2] % A.length] + A[m[3] % A.length]; }
+  async function refPct(code, r){ r = String(r || '').toUpperCase().trim(); for (const t of TIERS){ if (await ref(code, t) === r) return t; } return 0; }
+  return {check, suggest, norm, words, custom, ref, refPct, load};
 })();
 
 </script>
@@ -102,6 +121,15 @@ const THM = (() => {
     const line = document.createElement('div');
     if (r){ line.className = 'good'; line.textContent = 'الكود ' + r.code + ' صحيح ✓'; const b = document.createElement('span'); b.className = 'big'; b.textContent = r.pct + '%'; out.append(line, b); }
     else { line.className = 'bad'; line.textContent = 'الكود غير صحيح ✗'; out.append(line); }
+  });
+  const out2 = document.getElementById('out2');
+  document.getElementById('f2').addEventListener('submit', async e => {
+    e.preventDefault();
+    const code = THM.norm(document.getElementById('c2').value), p = await THM.refPct(code, document.getElementById('r2').value);
+    out2.textContent = '';
+    const line = document.createElement('div');
+    if (p){ line.className = 'good'; line.textContent = 'الطلب صحيح ✓ نسبة المعلن ' + p + '%. أضف هذا السطر في codes.json:'; const pre = document.createElement('code'); pre.textContent = '"' + code + '": ' + p; pre.style.cssText = 'display:block;direction:ltr;margin-top:10px;padding:12px;border-radius:12px;background:#0b0907;color:#fff;font-size:18px'; out2.append(line, pre); }
+    else { line.className = 'bad'; line.textContent = 'رقم المرجع ما يطابق الكود ✗'; out2.append(line); }
   });
 }
 </script>

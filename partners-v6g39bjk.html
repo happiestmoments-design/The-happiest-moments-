@@ -28,12 +28,17 @@ input:focus{outline:none;border-color:var(--gold2)}
 .err{color:#f0a3a3;font-size:14px;margin-top:10px;min-height:20px}
 #result{display:none;text-align:center}
 #result.show{display:block}
-.code{font-variant-numeric:lining-nums;font:600 46px/1 'Cormorant Garamond',serif;letter-spacing:.12em;color:#fff;direction:ltr;padding:22px 10px;margin:18px 0 6px;border:1.5px dashed rgba(226,196,138,.6);border-radius:18px;background:rgba(201,162,90,.06)}
+.code{font:700 44px/1 'Tajawal',sans-serif;letter-spacing:.12em;color:#fff;direction:ltr;padding:22px 10px;margin:18px 0 6px;border:1.5px dashed rgba(226,196,138,.6);border-radius:18px;background:rgba(201,162,90,.06)}
 .share{direction:ltr;font-size:14px;color:#c8bba6;word-break:break-all;margin-top:10px}
 .ok{color:#9fd69b;font-size:14px;min-height:20px;margin-top:8px}
 .locked{text-align:center;color:#c8bba6}
+.row{display:flex;gap:8px}.row input{flex:1}
+.btn.sug{width:auto;margin-top:0;min-height:52px;padding:0 20px;flex:none}
+.linkbtn{display:block;margin:10px auto 0;background:none;border:0;color:var(--gold2);font:500 15px/1 'Tajawal',sans-serif;text-decoration:underline;cursor:pointer}
+#sugBox{margin-top:14px}
+.chip.on{background:rgba(201,162,90,.25);border-style:solid}
 .chips{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.chip{font-variant-numeric:lining-nums;height:64px;border-radius:16px;border:1.5px dashed rgba(226,196,138,.6);background:rgba(201,162,90,.06);color:#fff;font:600 28px/1 'Cormorant Garamond',serif;letter-spacing:.14em;cursor:pointer;direction:ltr}
+.chip{height:64px;border-radius:16px;border:1.5px dashed rgba(226,196,138,.6);background:rgba(201,162,90,.06);color:#fff;font:700 26px/1 'Tajawal',sans-serif;letter-spacing:.12em;cursor:pointer;direction:ltr}
 .chip:hover,.chip:focus{background:rgba(201,162,90,.2);outline:none;border-style:solid}
 .foot{text-align:center;font-size:13px;color:#7d7262;margin-top:26px}
 </style>
@@ -46,7 +51,7 @@ input:focus{outline:none;border-color:var(--gold2)}
 
   <div class="card" id="formCard" hidden>
     <h1>أهلاً بك شريكنا</h1>
-    <p class="lead">سجّل بياناتك ونقترح لك كود خصم قصير من اسمك، تختاره وتشاركه مع متابعينك.</p>
+    <p class="lead">سجّل بياناتك واختر كود الخصم الخاص فيك: اكتبه بنفسك أو خلنا نقترح لك.</p>
     <form id="f" autocomplete="off">
       <label for="name">الاسم</label>
       <input id="name" required placeholder="مثال: سالم عيسى">
@@ -54,20 +59,24 @@ input:focus{outline:none;border-color:var(--gold2)}
       <input id="insta" class="ltr" placeholder="@username">
       <label for="phone">رقم الجوال</label>
       <input id="phone" class="ltr" inputmode="tel" placeholder="05XXXXXXXX">
-      <div class="err" id="err"></div>
-      <button class="btn" type="submit">اقترح لي كود</button>
-      <div id="sugBox" hidden>
-        <label>اختر الكود اللي يعجبك</label>
-        <div class="chips" id="chips"></div>
-        <p class="hint">الأكواد من ٣ خانات ومأخوذة من اسمك.</p>
-        <button class="btn line" id="more" type="button">اقتراحات أخرى</button>
+      <label for="want">كود الخصم</label>
+      <div class="row">
+        <input id="want" class="ltr" maxlength="8" placeholder="اكتب كودك أو اضغط اقترح">
+        <button class="btn sug" id="sug" type="button">اقترح</button>
       </div>
+      <p class="hint">اكتب الكود اللي تبيه (من 3 إلى 8 حروف أو أرقام إنجليزي)، أو اضغط "اقترح" ونقترح لك أكواد من اسمك.</p>
+      <div id="sugBox" hidden>
+        <div class="chips" id="chips"></div>
+        <button class="linkbtn" id="more" type="button">اقتراحات أخرى</button>
+      </div>
+      <div class="err" id="err"></div>
+      <button class="btn" type="submit">اعتمد الكود</button>
     </form>
   </div>
 
   <div class="card" id="result">
-    <h1>كودك جاهز 🎉</h1>
-    <p class="lead" style="margin-bottom:0">شارك هذا الكود مع متابعينك. يدخلونه في الموقع وتنزل الأسعار مباشرة.</p>
+    <h1 id="rTitle">كودك جاهز 🎉</h1>
+    <p class="lead" id="rLead" style="margin-bottom:0">شارك هذا الكود مع متابعينك. يدخلونه في الموقع وتنزل الأسعار مباشرة.</p>
     <div class="code" id="code"></div>
     <button class="btn" id="copy" type="button">نسخ الكود</button>
     <button class="btn line" id="copyLink" type="button">نسخ رابط الموقع مع الكود</button>
@@ -85,8 +94,10 @@ const THM = (() => {
   const A = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
   const A3 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ23456789';
   const T3 = {7:10, 8:10, 77:15, 78:15, 177:20, 178:20};
-  // Fixed codes you set by hand, e.g. 'SEA': 20  (code: percent)
+  // Hand-made / custom codes live in codes.json in the repo, e.g. {"SALEM": 20}
   const FIXED = {};
+  let loadP = null;
+  const load = () => loadP || (loadP = fetch('codes.json?v=' + Date.now(), {cache:'no-store'}).then(r => r.ok ? r.json() : {}).then(j => { for (const k in j){ const p = +j[k]; if (TIERS.includes(p)) FIXED[norm(k)] = p; } }).catch(() => {}));
   let keyP = null;
   const key = () => keyP || (keyP = crypto.subtle.importKey('raw', new TextEncoder().encode(S), {name:'HMAC', hash:'SHA-256'}, false, ['sign']));
   const mac = async s => new Uint8Array(await crypto.subtle.sign('HMAC', await key(), new TextEncoder().encode(s)));
@@ -96,6 +107,7 @@ const THM = (() => {
   async function check(code){
     const c = norm(code);
     if (!c) return null;
+    await load();
     if (FIXED[c]) return {code:c, pct:FIXED[c]};
     if (c.length === 3){ const p = await tier3(c); return p ? {code:c, pct:p} : null; }
     const raw = String(code).toUpperCase().replace(/[^A-Z0-9]/g, '');
@@ -121,6 +133,7 @@ const THM = (() => {
   async function suggest(name, pct, n = 3, skip = []){
     if (!TIERS.includes(pct)) return [];
     const W = words(name), seen = new Set(skip), out = [];
+    await load();
     const tryC = async c => { if (c.length !== 3 || seen.has(c)) return; seen.add(c); if (await tier3(c) === pct && !FIXED[c]) out.push(c); };
     const pre = [];
     const ini = W.map(w => w[0]).join('');
@@ -138,7 +151,18 @@ const THM = (() => {
     for (const f of firsts) for (const x of A3) for (const y of A3){ if (out.length >= n) return out; await tryC(f + x + y); }
     return out;
   }
-  return {check, suggest, norm, words};
+  // custom code typed by a partner: 'ok' (works now for this tier), 'pending' (needs team activation), 'taken', 'bad'
+  async function custom(code, pct){
+    const c = norm(code);
+    if (c.length < 3 || c.length > 8) return {status:'bad', code:c};
+    const r = await check(c);
+    if (r) return {status: r.pct === pct ? 'ok' : 'taken', code:c};
+    return {status:'pending', code:c};
+  }
+  // short reference so the team can see the tier of a pending code without the partner knowing it
+  async function ref(code, pct){ const m = await mac('r|' + norm(code) + '|' + pct); return A[m[0] % A.length] + A[m[1] % A.length] + A[m[2] % A.length] + A[m[3] % A.length]; }
+  async function refPct(code, r){ r = String(r || '').toUpperCase().trim(); for (const t of TIERS){ if (await ref(code, t) === r) return t; } return 0; }
+  return {check, suggest, norm, words, custom, ref, refPct, load};
 })();
 
 </script>
@@ -151,27 +175,45 @@ const THM = (() => {
   else {
     $('formCard').hidden = false;
     let shown = [];
-    const pick = code => {
-      const link = 'https://happiestmoments.ae/?code=' + code;
-      $('code').textContent = code; $('link').textContent = link;
-      const msg = 'مرحباً فريق The Happiest Moments، هذا كود الخصم الخاص فيني:\nالكود: ' + code + '\nالاسم: ' + $('name').value + '\nالحساب: ' + ($('insta').value || '-') + '\nالجوال: ' + ($('phone').value || '-');
-      $('send').href = 'https://wa.me/971504895958?text=' + encodeURIComponent(msg);
-      $('formCard').hidden = true; $('result').classList.add('show');
-      try { localStorage.setItem('thm_partner_code', code); } catch (e) {}
+    const want = $('want');
+    const showChips = list => {
+      const box = $('chips'); box.textContent = '';
+      list.forEach(c => { const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = c;
+        b.addEventListener('click', () => { want.value = c; box.querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x === b)); $('err').textContent = ''; });
+        box.appendChild(b); });
+      $('sugBox').hidden = false;
     };
     const load = async () => {
       const name = $('name').value.trim();
-      if (!THM.words(name).length){ $('err').textContent = 'اكتب اسمك أول.'; return; }
+      if (!THM.words(name).length){ $('err').textContent = 'اكتب اسمك أول عشان نقترح لك.'; $('name').focus(); return; }
       $('err').textContent = '';
-      const list = await THM.suggest(name, pct, 3, shown);
-      if (!list.length){ shown = []; return load(); }
-      shown = shown.concat(list);
-      const box = $('chips'); box.textContent = '';
-      list.forEach(c => { const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = c; b.addEventListener('click', () => pick(c)); box.appendChild(b); });
-      $('sugBox').hidden = false;
+      let list = await THM.suggest(name, pct, 3, shown);
+      if (!list.length){ shown = []; list = await THM.suggest(name, pct, 3, shown); }
+      shown = shown.concat(list); showChips(list);
     };
-    $('f').addEventListener('submit', e => { e.preventDefault(); shown = []; load(); });
+    $('sug').addEventListener('click', () => { shown = []; load(); });
     $('more').addEventListener('click', load);
+    $('f').addEventListener('submit', async e => {
+      e.preventDefault();
+      if (!$('name').value.trim()){ $('err').textContent = 'اكتب اسمك.'; return; }
+      const r = await THM.custom(want.value, pct);
+      if (r.status === 'bad'){ $('err').textContent = 'الكود لازم يكون من 3 إلى 8 حروف أو أرقام إنجليزي.'; return; }
+      if (r.status === 'taken'){ $('err').textContent = 'هذا الكود مستخدم، جرّب كود ثاني أو اضغط اقترح.'; return; }
+      const code = r.code, link = 'https://happiestmoments.ae/?code=' + code;
+      $('code').textContent = code; $('link').textContent = link;
+      let msg = 'مرحباً فريق The Happiest Moments، هذا كود الخصم الخاص فيني:\nالكود: ' + code + '\nالاسم: ' + $('name').value + '\nالحساب: ' + ($('insta').value || '-') + '\nالجوال: ' + ($('phone').value || '-');
+      if (r.status === 'pending'){
+        msg = 'مرحباً فريق The Happiest Moments، أبي تفعيل كود خاص:\nالكود: ' + code + '\nرقم المرجع: ' + await THM.ref(code, pct) + '\nالاسم: ' + $('name').value + '\nالحساب: ' + ($('insta').value || '-') + '\nالجوال: ' + ($('phone').value || '-');
+        $('rTitle').textContent = 'كودك محجوز ✨';
+        $('rLead').textContent = 'أرسل الكود لفريقنا عبر الزر تحت، وبنفعّله لك خلال وقت قصير. بعدها شاركه مع متابعينك.';
+        $('send').lastChild.textContent = 'أرسل الكود لفريقنا لتفعيله';
+      } else {
+        $('send').lastChild.textContent = 'أرسل الكود لفريقنا';
+      }
+      $('send').href = 'https://wa.me/971504895958?text=' + encodeURIComponent(msg);
+      $('formCard').hidden = true; $('result').classList.add('show');
+      try { localStorage.setItem('thm_partner_code', code); } catch (e) {}
+    });
     const copy = (txt, label) => navigator.clipboard.writeText(txt).then(() => $('ok').textContent = label, () => $('ok').textContent = 'انسخه يدوياً: ' + txt);
     $('copy').addEventListener('click', () => copy($('code').textContent, 'تم نسخ الكود ✓'));
     $('copyLink').addEventListener('click', () => copy($('link').textContent, 'تم نسخ الرابط ✓'));

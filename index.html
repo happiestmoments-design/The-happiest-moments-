@@ -959,7 +959,14 @@ const THM = (() => {
     if (mail) body.replyto = mail;
     if (SHEET_URL) { try { fetch(SHEET_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ no, name: v('coName'), phone: v('coPhone'), city: v('coCity'), addr: v('coAddr'), mail, note: v('coNote'), items: order.lines.join('\n'), sum: order.sum, off: body['الخصم'], total: fmt(order.total), wa: body['رابط واتساب العميل'] }) }).catch(() => {}); } catch (x) {} }
     fetch(FORM_TO, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(body) })
-      .then(r => r.json()).then(j => (j && (j.success === true || j.success === 'true')) ? done() : fail()).catch(fail);
+      .then(r => r.json()).then(j => { if (j && (j.success === true || j.success === 'true')) { done(); confirmMail(); } else fail(); }).catch(fail);
+    function confirmMail(){
+      if (!mail) return;
+      const e = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      fetch('https://api.emailjs.com/api/v1.0/email/send', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
+        service_id: 'service_xv62np3', template_id: 'template_38kw76h', user_id: 'Y12GhwhD768gVBy7z',
+        template_params: { to_email: mail, name: v('coName'), no, items: order.lines.map(e).join('<br>'), total: fmt(order.total), phone: v('coPhone'), city: v('coCity') } }) }).catch(() => {});
+    }
   });
   const setQty = (k, q) => { if (q > 0) cart[k] = Math.min(q, 20); else delete cart[k]; saveCart(); renderCart(); };
   document.querySelectorAll('[data-add]').forEach(w => {

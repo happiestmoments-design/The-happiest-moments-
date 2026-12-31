@@ -900,7 +900,8 @@ const THM = (() => {
   let coSent = false;
   function closeCo(){ co.hidden = true; document.body.classList.remove('lock'); if (coSent){ coSent = false; cart = {}; saveCart(); renderCart(); } }
   document.getElementById('coFin').addEventListener('click', closeCo);
-  const FORM_TO = 'https://formsubmit.co/ajax/info@happiestmoments.ae';
+  const FORM_TO = 'https://api.web3forms.com/submit';
+  const W3_KEY = '0b2eab95-3df6-4652-af80-01a2e8b60b6a';
   const SHEET_URL = '';
   function orderNo(){
     const d = new Date(Date.now() + 4 * 3600e3), A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let r = '';
@@ -950,15 +951,12 @@ const THM = (() => {
       const lk = document.getElementById('coLink'); lk.href = waHref(msg); lk.hidden = false;
     };
     if (window.THM_PREVIEW){ document.getElementById('coPv').hidden = false; setTimeout(done, 700); return; }
-    const body = { _subject: 'طلب جديد ' + no + ' · ' + fmt(order.total) + ' درهم', _template: 'box', _captcha: 'false',
+    const body = { access_key: W3_KEY, subject: 'طلب جديد ' + no + ' · ' + fmt(order.total) + ' درهم', from_name: 'موقع The Happiest Moments', botcheck: '',
       'رقم الطلب': no, 'الاسم': v('coName'), 'الجوال': v('coPhone'), 'الإمارة': v('coCity'), 'العنوان': v('coAddr'),
       'الإيميل': mail || '-', 'ملاحظات': v('coNote') || '-', 'الطلب': order.lines.join('\n'), 'المجموع': order.sum + ' درهم',
       'الخصم': order.pct ? order.label + ' ' + order.pct + '% (-' + fmt(order.sum - order.total) + ' درهم)' : '-',
       'الإجمالي': fmt(order.total) + ' درهم', 'رابط واتساب العميل': 'https://wa.me/' + (ph.replace(/\D/g, '').replace(/^0/, '971')) };
-    if (mail) {
-      body._replyto = mail; body.email = mail;
-      body._autoresponse = 'أهلاً ' + v('coName') + '،\n\nشكراً لطلبك من The Happiest Moments. وصلنا طلبك رقم ' + no + ' ونشتغل عليه الحين.\n\nتفاصيل الطلب:\n' + order.lines.join('\n') + '\nالإجمالي: ' + fmt(order.total) + ' درهم\n\nبيوصلك رابط الدفع عن طريق Ziina على الواتساب على رقم ' + v('coPhone') + ' في أقرب وقت، وبعد الدفع نجهز طلبك للتوصيل إلى ' + v('coCity') + '.\n\nلأي استفسار كلمنا على الواتساب: 0504895958\n\nمع حبنا،\nفريق The Happiest Moments\nhappiestmoments.ae';
-    }
+    if (mail) body.replyto = mail;
     if (SHEET_URL) { try { fetch(SHEET_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ no, name: v('coName'), phone: v('coPhone'), city: v('coCity'), addr: v('coAddr'), mail, note: v('coNote'), items: order.lines.join('\n'), sum: order.sum, off: body['الخصم'], total: fmt(order.total), wa: body['رابط واتساب العميل'] }) }).catch(() => {}); } catch (x) {} }
     fetch(FORM_TO, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(body) })
       .then(r => r.json()).then(j => (j && (j.success === true || j.success === 'true')) ? done() : fail()).catch(fail);

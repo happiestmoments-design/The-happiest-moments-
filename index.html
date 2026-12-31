@@ -246,6 +246,42 @@ footer a:hover{color:var(--gold2)}
 .disc-bar{display:none;background:linear-gradient(90deg,#8c6a2a,#e2c48a,#8c6a2a);color:#1b1712;text-align:center;font-size:14px;font-weight:500;padding:8px 14px}
 body.has-code .disc-bar{display:block}
 
+/* ===== offer + order bar ===== */
+.offer{background:radial-gradient(ellipse 60% 70% at 50% 0%,rgba(201,162,90,.22),transparent 70%),linear-gradient(180deg,#120e0a,#1a130c);color:#efe5d3;padding:70px 0;text-align:center}
+.offer-in{max-width:720px}
+.o-pill{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(226,196,138,.45);color:var(--gold2);border-radius:999px;padding:8px 16px;font-size:14px}
+.o-pill svg{width:16px;height:16px}
+.offer h2{font-size:clamp(30px,5vw,48px);color:#fff;margin:20px 0 4px;line-height:1.3}
+.offer h2 b{color:var(--gold2);font-size:1.25em}
+.offer h2 s{color:#8f826f;font-size:.7em;text-decoration-thickness:2px;margin-inline-start:6px}
+.o-save{display:inline-block;background:linear-gradient(135deg,#7a4a1c,#b5793a);color:#fff;font-weight:700;font-size:18px;padding:8px 20px;border-radius:999px;margin:10px 0 22px}
+.o-items{list-style:none;padding:0;margin:0 auto 26px;display:grid;gap:8px;max-width:420px}
+.o-items li{border:1px solid rgba(201,162,90,.25);border-radius:14px;padding:10px 14px;background:rgba(255,255,255,.03);font-size:16px}
+.o-sub{margin:28px 0 14px;color:#d8c9ae;font-size:17px}
+.tiers{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:560px){.tiers{grid-template-columns:repeat(2,1fr)}}
+.tiers div{border:1px solid rgba(201,162,90,.35);border-radius:16px;padding:14px 8px;background:rgba(201,162,90,.06)}
+.tiers b{display:block;font:700 28px/1.1 var(--ar-head);color:var(--gold2)}
+.tiers span{font-size:14px;color:#c8bba6}
+.addwrap{display:flex}
+.addwrap .add[hidden]{display:none}
+.qty{display:flex;align-items:center;gap:4px;border:1px solid rgba(201,162,90,.6);border-radius:999px;padding:4px}
+.qty[hidden]{display:none}
+.qty button{width:40px;height:40px;border-radius:50%;font-size:22px;line-height:1;color:inherit;background:rgba(201,162,90,.15)}
+.qty .q-n{min-width:30px;text-align:center;font:700 18px/1 var(--ar-body)}
+#cart{position:fixed;left:12px;right:12px;bottom:12px;z-index:80;display:flex;align-items:center;justify-content:space-between;gap:12px;background:rgba(15,12,9,.96);color:#efe5d3;border:1px solid rgba(201,162,90,.55);border-radius:20px;padding:12px 14px;box-shadow:0 20px 50px -15px rgba(0,0,0,.8);max-width:720px;margin:0 auto}
+#cart[hidden]{display:none}
+#cart .btn{min-height:48px;padding:0 18px;flex:none}
+.c-line{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font-size:14px}
+.c-line b{font:700 22px/1 var(--ar-head);color:var(--gold2)}
+.c-was{color:#8f826f;text-decoration:line-through}
+.c-off{background:var(--sold);color:#fff;border-radius:999px;padding:3px 8px;font-size:12px}
+.c-off:empty,.c-was:empty{display:none}
+.c-hint{font-size:12.5px;color:#c8bba6;margin-top:4px}
+.c-hint:empty{display:none}
+body.has-cart #promo,body.has-cart .wa-float{bottom:126px}
+body.has-cart footer{padding-bottom:200px}
+
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation-duration:.01s!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
@@ -264,6 +300,7 @@ body.has-code .disc-bar{display:block}
     <path d="M8 44h104" stroke="currentColor" stroke-width="1.6"/>
     <path d="M40 49h40M47 53h26M53 57h14" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" opacity=".7"/>
   </symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 12H6.2L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></g></symbol>
   <symbol id="i-wa" viewBox="0 0 32 32"><path fill="currentColor" d="M16.04 3C9.37 3 4 8.32 4 14.93c0 2.36.65 4.55 1.78 6.43L4 29l7.9-1.74a12.6 12.6 0 0 0 4.14.71h.01c6.67 0 12.04-5.32 12.04-11.93C28.09 8.43 22.7 3 16.04 3Zm0 21.66h-.01a10.6 10.6 0 0 1-5.4-1.48l-.39-.23-4.39.97 1-4.26-.25-.4a9.86 9.86 0 0 1-1.55-5.33C5.05 9.4 9.97 4.6 16.04 4.6c4.93 0 9.91 4.74 9.91 10.33 0 5.6-4.9 9.73-9.91 9.73Zm5.69-7.3c-.31-.16-1.83-.9-2.12-1-.28-.1-.49-.16-.7.16-.2.31-.78 1-.96 1.2-.18.21-.35.23-.66.08-1.78-.89-2.95-1.59-4.13-3.6-.31-.54.31-.5.89-1.67.1-.21.05-.38-.05-.54-.1-.16-.63-1.52-.87-2.08-.23-.55-.46-.47-.64-.48-.16-.01-.36-.01-.55-.01-.19 0-.5.07-.76.36-.26.29-1 1-1 2.43 0 1.43 1.03 2.81 1.18 3 .14.19 1.96 3 4.76 4.09 2.8 1.09 2.8.73 3.31.68.5-.05 1.63-.66 1.86-1.31.23-.64.23-1.19.16-1.31-.06-.12-.26-.19-.57-.34Z"/></symbol>
   <symbol id="i-moon" viewBox="0 0 24 24"><path fill="currentColor" d="M15.5 3.2a8.8 8.8 0 1 0 5.3 13.9A7.4 7.4 0 0 1 15.5 3.2Z"/></symbol>
   <symbol id="i-spark" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l1.6 6.4L20 10l-6.4 1.6L12 18l-1.6-6.4L4 10l6.4-1.6Z"/></symbol>
@@ -338,6 +375,28 @@ body.has-code .disc-bar{display:block}
 </section>
 
 <!-- ========== PRODUCTS ========== -->
+<!-- ========== NEW YEAR OFFER (auto-hides after Sun 10 Jan 2027, Dubai) ========== -->
+<section class="offer" id="offer">
+  <div class="wrap offer-in rv">
+    <span class="o-pill"><svg><use href="#i-spark"/></svg>عرض بداية السنة · حتى الأحد 10 يناير</span>
+    <h2>المجموعة كاملة بـ <b>680</b><br>بدل <s>850</s> درهم</h2>
+    <p class="o-save">وفّر 170 درهم</p>
+    <ul class="o-items">
+      <li>بوكس إتيرنا ونوري، كل عطر 100 مل</li>
+      <li>زقرت 100 مل مع عطر الجيب 15 مل</li>
+      <li>نوماس 100 مل</li>
+    </ul>
+    <button type="button" class="btn btn-gold btn-xl" id="addSet"><svg><use href="#i-bag"/></svg>أضف المجموعة كاملة للطلب</button>
+    <p class="o-sub">تبغي تختار على ذوقك؟ كلما زاد طلبك.. زاد خصمك حتى 25%</p>
+    <div class="tiers">
+      <div><b>10%</b><span>من 300 درهم</span></div>
+      <div><b>15%</b><span>من 500 درهم</span></div>
+      <div><b>20%</b><span>من 750 درهم</span></div>
+      <div><b>25%</b><span>من 1,000 درهم</span></div>
+    </div>
+  </div>
+</section>
+
 <section class="products" id="products">
   <div class="wrap">
     <div class="sec-head rv">
@@ -364,7 +423,7 @@ body.has-code .disc-bar{display:block}
           </div>
           <div class="foot">
             <p class="price" data-price="500" data-note="شامل البوكس الحصري">500 درهم<small>شامل البوكس الحصري</small></p>
-            <a href="https://wa.me/971504895958?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%B7%D9%84%D8%A8%20%D8%A7%D9%84%D8%A8%D9%88%D9%83%D8%B3%20%D8%A7%D9%84%D8%AD%D8%B5%D8%B1%D9%8A%20%28Eterna%20%D9%88Noor%C3%A9%29%20%D8%A8%D8%B3%D8%B9%D8%B1%20500%20%D8%AF%D8%B1%D9%87%D9%85." data-wa="box" target="_blank" rel="noopener" class="btn btn-gold"><svg><use href="#i-wa"/></svg>اطلب عبر الواتساب</a>
+            <div class="addwrap" data-add="box"><button type="button" class="btn btn-gold add"><svg><use href="#i-bag"/></svg>أضف للطلب</button><div class="qty" hidden><button type="button" class="q-minus" aria-label="أقل">−</button><span class="q-n">1</span><button type="button" class="q-plus" aria-label="أكثر">+</button></div></div>
           </div>
         </div>
       </article>
@@ -383,7 +442,7 @@ body.has-code .disc-bar{display:block}
           <div class="chips"><span class="chip">معطر الجسم 100 مل</span><span class="chip">عطر الجيب 15 مل</span></div>
           <div class="foot">
             <p class="price" data-price="175" data-note="معطر الجسم + عطر الجيب">175 درهم<small>معطر الجسم + عطر الجيب</small></p>
-            <a href="https://wa.me/971504895958?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%B7%D9%84%D8%A8%20%D8%A8%D9%88%D9%83%D8%B3%20%D8%B2%D9%82%D8%B1%D8%AA%20%28%D9%85%D8%B9%D8%B7%D8%B1%20%D8%A7%D9%84%D8%AC%D8%B3%D9%85%20100%20%D9%85%D9%84%20%2B%20%D8%B9%D8%B7%D8%B1%20%D8%A7%D9%84%D8%AC%D9%8A%D8%A8%2015%20%D9%85%D9%84%29%20%D8%A8%D8%B3%D8%B9%D8%B1%20175%20%D8%AF%D8%B1%D9%87%D9%85." data-wa="zbox" target="_blank" rel="noopener" class="btn btn-gold"><svg><use href="#i-wa"/></svg>اطلب عبر الواتساب</a>
+            <div class="addwrap" data-add="zbox"><button type="button" class="btn btn-gold add"><svg><use href="#i-bag"/></svg>أضف للطلب</button><div class="qty" hidden><button type="button" class="q-minus" aria-label="أقل">−</button><span class="q-n">1</span><button type="button" class="q-plus" aria-label="أكثر">+</button></div></div>
           </div>
         </div>
       </article>
@@ -400,7 +459,7 @@ body.has-code .disc-bar{display:block}
           <p class="desc">فلسفة عطرية تمنحك فخامة الانتعاش اليومي على كامل الجسم والشعر والملابس دون ثقل.</p>
           <div class="foot">
             <p class="price" data-price="150" data-note="كمية محدودة">150 درهم<small>كمية محدودة</small></p>
-            <a href="https://wa.me/971504895958?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%B7%D9%84%D8%A8%20%D9%85%D8%B9%D8%B7%D8%B1%20%D8%A7%D9%84%D8%AC%D8%B3%D9%85%20%D8%B2%D9%82%D8%B1%D8%AA%20%D8%A8%D8%B3%D8%B9%D8%B1%20150%20%D8%AF%D8%B1%D9%87%D9%85." data-wa="zgart" target="_blank" rel="noopener" class="btn btn-gold"><svg><use href="#i-wa"/></svg>اطلب عبر الواتساب</a>
+            <div class="addwrap" data-add="zgart"><button type="button" class="btn btn-gold add"><svg><use href="#i-bag"/></svg>أضف للطلب</button><div class="qty" hidden><button type="button" class="q-minus" aria-label="أقل">−</button><span class="q-n">1</span><button type="button" class="q-plus" aria-label="أكثر">+</button></div></div>
           </div>
         </div>
       </article>
@@ -417,7 +476,7 @@ body.has-code .disc-bar{display:block}
           <p class="desc">من جبال شامخة، وبحر لا ينتهي، وأرض تنبض بالحياة، وُلد عطر يرافقك في أسعد لحظاتك.</p>
           <div class="foot">
             <p class="price" data-price="175" data-note="كمية محدودة">175 درهم<small>كمية محدودة</small></p>
-            <a href="https://wa.me/971504895958?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%B7%D9%84%D8%A8%20%D9%85%D8%B9%D8%B7%D8%B1%20%D8%A7%D9%84%D8%AC%D8%B3%D9%85%20%D9%86%D9%88%D9%85%D8%A7%D8%B3%20%D8%A8%D8%B3%D8%B9%D8%B1%20175%20%D8%AF%D8%B1%D9%87%D9%85." data-wa="nomasold" target="_blank" rel="noopener" class="btn btn-gold"><svg><use href="#i-wa"/></svg>اطلب عبر الواتساب</a>
+            <div class="addwrap" data-add="nomasold"><button type="button" class="btn btn-gold add"><svg><use href="#i-bag"/></svg>أضف للطلب</button><div class="qty" hidden><button type="button" class="q-minus" aria-label="أقل">−</button><span class="q-n">1</span><button type="button" class="q-plus" aria-label="أكثر">+</button></div></div>
           </div>
         </div>
       </article>
@@ -505,6 +564,13 @@ body.has-code .disc-bar{display:block}
     <div id="promoMsg"></div>
     <button id="promoRemove" type="button" hidden>إزالة الكود</button>
   </div>
+</div>
+<div id="cart" hidden>
+  <div class="c-info">
+    <div class="c-line"><span id="cCount"></span><span class="c-was" id="cWas"></span><b id="cTotal"></b><span class="c-off" id="cOff"></span></div>
+    <div class="c-hint" id="cHint"></div>
+  </div>
+  <a class="btn btn-gold" id="cSend" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>أرسل الطلب</a>
 </div>
 <a class="wa-float" href="https://wa.me/971504895958?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%B9%D8%B7%D9%88%D8%B1%20The%20Happiest%20Moments." data-wa="gen" target="_blank" rel="noopener" aria-label="تواصل عبر واتساب"><svg><use href="#i-wa"/></svg></a>
 
@@ -668,6 +734,15 @@ const THM = (() => {
     gen:'مرحباً، أرغب بالاستفسار عن عطور The Happiest Moments.'
   };
   let applied = null;
+  // ===== New Year tiers (ends Sun 10 Jan 2027 23:59 Dubai) =====
+  const OFFER_END = Date.UTC(2027, 0, 10, 20, 0, 0);
+  const offerOn = () => Date.now() < OFFER_END;
+  const TIERS_NY = [[1000, 25], [750, 20], [500, 15], [300, 10]];
+  const tierPct = sum => { if (!offerOn()) return 0; for (const [m, p] of TIERS_NY) if (sum >= m) return p; return 0; };
+  const nextTier = sum => { if (!offerOn()) return null; let n = null; for (const [m, p] of TIERS_NY) if (sum < m) n = [m, p]; return n; };
+  let cart = {};
+  try { cart = JSON.parse(sessionStorage.getItem('thm_cart') || '{}'); } catch (e) {}
+  const saveCart = () => { try { sessionStorage.setItem('thm_cart', JSON.stringify(cart)); } catch (e) {} };
   const fmt = n => (Math.round(n * 100) / 100).toString();
   const waHref = msg => 'https://wa.me/' + NUM + '?text=' + encodeURIComponent(msg);
   function render(){
@@ -697,10 +772,52 @@ const THM = (() => {
       }
       a.href = waHref(msg);
     });
+    renderCart();
     const bar = document.getElementById('discBar');
     bar.textContent = applied ? 'تم تطبيق كود الخصم ' + applied.code + ': خصم ' + applied.pct + '% على المنتجات المتوفرة' : '';
     document.getElementById('promoPillText').textContent = applied ? 'الكود ' + applied.code + ' · خصم ' + applied.pct + '%' : 'عندك كود خصم؟';
     document.getElementById('promoRemove').hidden = !applied;
+  }
+  function renderCart(){
+    let sum = 0, n = 0; const lines = [];
+    for (const k in PROD){ const q = cart[k] || 0; if (!q) continue; n += q; sum += PROD[k].price * q; lines.push('• ' + PROD[k].name + ' × ' + q + ' = ' + PROD[k].price * q + ' درهم'); }
+    document.querySelectorAll('[data-add]').forEach(w => {
+      const q = cart[w.dataset.add] || 0;
+      w.querySelector('.add').hidden = q > 0; w.querySelector('.qty').hidden = q === 0; w.querySelector('.q-n').textContent = q;
+    });
+    const box = document.getElementById('cart');
+    box.hidden = n === 0; document.body.classList.toggle('has-cart', n > 0);
+    if (!n) return;
+    const tp = tierPct(sum), cp = applied ? applied.pct : 0;
+    const pct = Math.max(tp, cp), useCode = cp > 0 && cp >= tp;
+    const total = Math.round(sum * (100 - pct)) / 100;
+    document.getElementById('cCount').textContent = n + (n === 1 ? ' منتج' : ' منتجات');
+    document.getElementById('cWas').textContent = pct ? sum + ' درهم' : '';
+    document.getElementById('cTotal').textContent = fmt(total) + ' درهم';
+    document.getElementById('cOff').textContent = pct ? '-' + pct + '%' : '';
+    const nt = nextTier(sum);
+    document.getElementById('cHint').textContent = nt && nt[1] > pct ? 'أضف ' + (nt[0] - sum) + ' درهم وتحصل خصم ' + nt[1] + '%' : (pct ? (useCode ? 'خصم كود ' + applied.code : 'خصم عرض بداية السنة') : '');
+    let msg = 'مرحباً، أرغب بطلب:\n' + lines.join('\n') + '\nالمجموع: ' + sum + ' درهم';
+    if (pct) msg += '\n' + (useCode ? 'خصم كود ' + applied.code : 'خصم عرض بداية السنة') + ' ' + pct + '%: -' + fmt(sum - total) + ' درهم';
+    msg += '\nالإجمالي: ' + fmt(total) + ' درهم';
+    document.getElementById('cSend').href = waHref(msg);
+  }
+  const setQty = (k, q) => { if (q > 0) cart[k] = Math.min(q, 20); else delete cart[k]; saveCart(); renderCart(); };
+  document.querySelectorAll('[data-add]').forEach(w => {
+    const k = w.dataset.add;
+    w.querySelector('.add').addEventListener('click', () => setQty(k, 1));
+    w.querySelector('.q-plus').addEventListener('click', () => setQty(k, (cart[k] || 0) + 1));
+    w.querySelector('.q-minus').addEventListener('click', () => setQty(k, (cart[k] || 0) - 1));
+  });
+  document.getElementById('addSet').addEventListener('click', () => {
+    ['box', 'zbox', 'nomasold'].forEach(k => { if (!cart[k]) cart[k] = 1; });
+    saveCart(); renderCart();
+  });
+  if (!offerOn()){
+    const o = document.getElementById('offer'); if (o) o.remove();
+  } else {
+    const ann = document.querySelector('.ann');
+    if (ann){ ann.textContent = ''; const b = document.createElement('b'); b.textContent = 'عرض بداية السنة: المجموعة كاملة بـ680 درهم بدل 850'; const a = document.createElement('a'); a.href = '#offer'; a.textContent = 'شوف العرض'; a.style.textDecoration = 'underline'; ann.append(b, ' · ', a); }
   }
   const promo = document.getElementById('promo');
   const pIn = document.getElementById('promoInput'), pMsg = document.getElementById('promoMsg');

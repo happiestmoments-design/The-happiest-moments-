@@ -284,6 +284,40 @@ body.has-code .disc-bar{display:block}
 .c-hint:empty{display:none}
 body.has-cart #promo,body.has-cart .wa-float{bottom:126px}
 body.has-cart footer{padding-bottom:200px}
+#co{position:fixed;inset:0;z-index:150;background:rgba(5,4,3,.72);display:flex;align-items:flex-end;justify-content:center}
+#co[hidden]{display:none}
+.co-card{position:relative;width:min(560px,100%);max-height:92vh;overflow:auto;background:linear-gradient(170deg,#1b150e,#0f0c09);color:#efe5d3;border:1px solid rgba(201,162,90,.45);border-radius:26px 26px 0 0;padding:26px 20px 22px}
+@media(min-width:700px){#co{align-items:center}.co-card{border-radius:26px}}
+.co-card h3{font:700 28px/1.2 var(--ar-head);color:#fff;margin-bottom:14px;text-align:center}
+.co-x{position:absolute;top:12px;left:12px;width:40px;height:40px;border-radius:50%;font-size:28px;line-height:1;color:#bfb29c}
+.co-items{display:grid;gap:8px}
+.co-it{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid rgba(201,162,90,.22);border-radius:14px;padding:10px 12px;font-size:15px}
+.co-it b{font-weight:500}
+.co-it .qty{border-color:rgba(201,162,90,.4);padding:2px;flex:none}
+.co-it .qty button{width:32px;height:32px;font-size:18px}
+.co-it .qty span{min-width:24px;text-align:center}
+.co-sum{margin:14px 0 6px;padding:12px 14px;border-radius:14px;background:rgba(201,162,90,.08);font-size:15px;display:grid;gap:4px}
+.co-sum div{display:flex;justify-content:space-between}
+.co-sum .tot{font:700 22px/1.3 var(--ar-head);color:var(--gold2)}
+#coF label{display:block;margin:14px 0 6px;font-size:14.5px;color:var(--gold2)}
+#coF label i{color:#f0a3a3;font-style:normal}#coF label small{color:#9d917f}
+#coF input,#coF select,#coF textarea{width:100%;min-height:50px;border-radius:14px;border:1px solid rgba(201,162,90,.4);background:#0b0907;color:#fff;font:400 16px/1.4 var(--ar-body);padding:10px 14px}
+#coF textarea{resize:vertical}
+#coF input:focus,#coF select:focus,#coF textarea:focus{outline:none;border-color:var(--gold2)}
+#coF .bad{border-color:#e07a7a}
+.co-err{color:#f0a3a3;font-size:14px;min-height:20px;margin-top:10px}
+.co-go{width:100%;min-height:56px;font-size:17px;font-weight:700;margin-top:4px}
+.co-alt{display:flex;margin-top:10px;border:1px solid var(--gold2);color:var(--gold2)}.co-alt[hidden]{display:none}
+#coDone{text-align:center;padding:10px 0 4px}
+#coDone[hidden],.co-items[hidden],.co-sum[hidden],#coF[hidden],#co h3[hidden]{display:none}
+.co-ok{width:76px;height:76px;margin:6px auto 14px;border-radius:50%;border:1.5px solid var(--gold2);display:grid;place-items:center;background:rgba(201,162,90,.1)}
+.co-ok svg{width:40px;height:40px;fill:none;stroke:var(--gold2);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#coDone p{font-size:16px;line-height:1.8;margin:8px 0;color:#d9cfbd}
+#coDone .co-no b{font:700 22px/1.3 var(--ar-body);color:#fff;letter-spacing:1px}
+#coDone .co-tot b{color:var(--gold2)}
+.co-pv{font-size:13px!important;color:#9d917f!important}
+.co-help{display:block;margin-top:14px;font-size:14px;color:var(--gold2);text-decoration:underline}
+.co-hint{text-align:center;font-size:13px;color:#9d917f;margin-top:10px}
 
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation-duration:.01s!important}.rv{opacity:1;transform:none}}
 </style>
@@ -569,7 +603,43 @@ body.has-cart footer{padding-bottom:200px}
     <div class="c-line"><span id="cCount"></span><span class="c-was" id="cWas"></span><b id="cTotal"></b><span class="c-off" id="cOff"></span></div>
     <div class="c-hint" id="cHint"></div>
   </div>
-  <a class="btn btn-gold" id="cSend" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>أرسل الطلب</a>
+  <button type="button" class="btn btn-gold" id="cSend"><svg><use href="#i-bag"/></svg>إتمام الطلب</button>
+</div>
+<div id="co" hidden role="dialog" aria-modal="true" aria-labelledby="coT">
+  <div class="co-card">
+    <button type="button" class="co-x" id="coX" aria-label="إغلاق">×</button>
+    <h3 id="coT">إتمام الطلب</h3>
+    <div class="co-items" id="coItems"></div>
+    <div class="co-sum" id="coSum"></div>
+    <form id="coF" autocomplete="on" novalidate>
+      <label for="coName">الاسم <i>*</i></label>
+      <input id="coName" name="name" autocomplete="name" required>
+      <label for="coPhone">رقم الجوال <i>*</i></label>
+      <input id="coPhone" name="tel" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="05XXXXXXXX" required>
+      <label for="coCity">الإمارة <i>*</i></label>
+      <select id="coCity" name="city" required><option value="">اختر الإمارة</option><option>دبي</option><option>أبوظبي</option><option>الشارقة</option><option>عجمان</option><option>أم القيوين</option><option>رأس الخيمة</option><option>الفجيرة</option><option>العين</option></select>
+      <label for="coAddr">العنوان (المنطقة، الشارع، رقم البيت أو الشقة) <i>*</i></label>
+      <input id="coAddr" name="address" autocomplete="street-address" required>
+      <label for="coMail">الإيميل <small>(اختياري)</small></label>
+      <input id="coMail" name="email" type="email" autocomplete="email" dir="ltr">
+      <label for="coNote">ملاحظات <small>(اختياري)</small></label>
+      <textarea id="coNote" name="note" rows="2" placeholder="مثلاً: هدية، وقت التوصيل المناسب"></textarea>
+      <p class="co-err" id="coErr"></p>
+      <button type="submit" class="btn btn-gold co-go" id="coGo">تأكيد الطلب</button>
+      <p class="co-hint">بعد التأكيد بيوصلك رابط الدفع عن طريق Ziina على الواتساب.</p>
+      <a class="btn co-go co-alt" id="coLink" hidden target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>أرسل الطلب عبر الواتساب</a>
+    </form>
+    <div id="coDone" hidden>
+      <div class="co-ok" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <h3>تم استلام طلبك</h3>
+      <p class="co-no">رقم الطلب: <b id="coNo" dir="ltr"></b></p>
+      <p>شكراً لك. بيوصلك <b>رابط الدفع</b> عن طريق Ziina على الواتساب على رقم <b id="coDPh" dir="ltr"></b> في أقرب وقت.</p>
+      <p class="co-tot">الإجمالي: <b id="coDTot"></b></p>
+      <p class="co-pv" id="coPv" hidden>(نسخة تجريبية: ما انرسل الطلب فعلياً)</p>
+      <button type="button" class="btn btn-gold co-go" id="coFin">تمام</button>
+      <a class="co-help" id="coHelp" target="_blank" rel="noopener">عندك سؤال عن طلبك؟ كلمنا على الواتساب</a>
+    </div>
+  </div>
 </div>
 <a class="wa-float" href="https://wa.me/971504895958?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%B9%D8%B7%D9%88%D8%B1%20The%20Happiest%20Moments." data-wa="gen" target="_blank" rel="noopener" aria-label="تواصل عبر واتساب"><svg><use href="#i-wa"/></svg></a>
 
@@ -786,7 +856,7 @@ const THM = (() => {
     });
     const box = document.getElementById('cart');
     box.hidden = n === 0; document.body.classList.toggle('has-cart', n > 0);
-    if (!n) return;
+    if (!n){ order = null; if (!document.getElementById('co').hidden) closeCo(); return; }
     const tp = tierPct(sum), cp = applied ? applied.pct : 0;
     const pct = Math.max(tp, cp), useCode = cp > 0 && cp >= tp;
     const total = Math.round(sum * (100 - pct)) / 100;
@@ -796,11 +866,100 @@ const THM = (() => {
     document.getElementById('cOff').textContent = pct ? '-' + pct + '%' : '';
     const nt = nextTier(sum);
     document.getElementById('cHint').textContent = nt && nt[1] > pct ? 'أضف ' + (nt[0] - sum) + ' درهم وتحصل خصم ' + nt[1] + '%' : (pct ? (useCode ? 'خصم كود ' + applied.code : 'خصم عرض بداية السنة') : '');
-    let msg = 'مرحباً، أرغب بطلب:\n' + lines.join('\n') + '\nالمجموع: ' + sum + ' درهم';
-    if (pct) msg += '\n' + (useCode ? 'خصم كود ' + applied.code : 'خصم عرض بداية السنة') + ' ' + pct + '%: -' + fmt(sum - total) + ' درهم';
-    msg += '\nالإجمالي: ' + fmt(total) + ' درهم';
-    document.getElementById('cSend').href = waHref(msg);
+    order = {lines, sum, pct, total, label: pct ? (useCode ? 'خصم كود ' + applied.code : 'خصم عرض بداية السنة') : ''};
+    if (!document.getElementById('co').hidden) renderCo();
   }
+  let order = null;
+  const co = document.getElementById('co');
+  function renderCo(){
+    const box = document.getElementById('coItems'); box.textContent = '';
+    for (const k in PROD){
+      const q = cart[k] || 0; if (!q) continue;
+      const row = document.createElement('div'); row.className = 'co-it';
+      const t = document.createElement('b'); t.textContent = PROD[k].name + ' · ' + PROD[k].price + ' درهم';
+      const qd = document.createElement('div'); qd.className = 'qty';
+      const m = document.createElement('button'); m.type = 'button'; m.textContent = '−'; m.addEventListener('click', () => setQty(k, q - 1));
+      const n = document.createElement('span'); n.textContent = q;
+      const pl = document.createElement('button'); pl.type = 'button'; pl.textContent = '+'; pl.addEventListener('click', () => setQty(k, q + 1));
+      qd.append(m, n, pl); row.append(t, qd); box.appendChild(row);
+    }
+    if (coSent) return;
+    if (!order || !box.children.length){ closeCo(); return; }
+    const sm = document.getElementById('coSum'); sm.textContent = '';
+    const line = (a, b, cls) => { const d = document.createElement('div'); if (cls) d.className = cls; const x = document.createElement('span'); x.textContent = a; const y = document.createElement('span'); y.textContent = b; d.append(x, y); sm.appendChild(d); };
+    line('المجموع', order.sum + ' درهم');
+    if (order.pct) line(order.label + ' ' + order.pct + '%', '-' + fmt(order.sum - order.total) + ' درهم');
+    line('الإجمالي', fmt(order.total) + ' درهم', 'tot');
+  }
+  const CO_KEYS = ['coName', 'coPhone', 'coCity', 'coAddr', 'coMail'];
+  function openCo(){
+    try { const saved = JSON.parse(localStorage.getItem('thm_customer') || '{}'); CO_KEYS.forEach(k => { const el = document.getElementById(k); if (saved[k] && !el.value) el.value = saved[k]; }); } catch (e) {}
+    if (!coSent){ document.getElementById('coF').hidden = false; document.getElementById('coDone').hidden = true; document.getElementById('coItems').hidden = false; document.getElementById('coSum').hidden = false; document.getElementById('coT').hidden = false; document.getElementById('coLink').hidden = true; }
+    co.hidden = false; document.body.classList.add('lock'); renderCo();
+  }
+  let coSent = false;
+  function closeCo(){ co.hidden = true; document.body.classList.remove('lock'); if (coSent){ coSent = false; cart = {}; saveCart(); renderCart(); } }
+  document.getElementById('coFin').addEventListener('click', closeCo);
+  const FORM_TO = 'https://formsubmit.co/ajax/info@happiestmoments.ae';
+  const SHEET_URL = '';
+  function orderNo(){
+    const d = new Date(Date.now() + 4 * 3600e3), A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let r = '';
+    const b = new Uint8Array(3); crypto.getRandomValues(b); b.forEach(x => r += A[x % A.length]);
+    return 'HM-' + String(d.getUTCMonth() + 1).padStart(2, '0') + String(d.getUTCDate()).padStart(2, '0') + '-' + r;
+  }
+  document.getElementById('cSend').addEventListener('click', openCo);
+  document.getElementById('coX').addEventListener('click', closeCo);
+  co.addEventListener('click', e => { if (e.target === co) closeCo(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !co.hidden) closeCo(); });
+  document.getElementById('coF').addEventListener('submit', e => {
+    e.preventDefault();
+    const v = id => document.getElementById(id).value.trim();
+    const need = ['coName', 'coPhone', 'coCity', 'coAddr'];
+    let bad = null;
+    need.forEach(id => { const el = document.getElementById(id); const ok = !!el.value.trim(); el.classList.toggle('bad', !ok); if (!ok && !bad) bad = el; });
+    const ph = v('coPhone').replace(/[^\d+]/g, '');
+    if (!bad && ph.replace(/\D/g, '').length < 9){ bad = document.getElementById('coPhone'); bad.classList.add('bad'); }
+    const mail = v('coMail');
+    if (!bad && mail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)){ bad = document.getElementById('coMail'); bad.classList.add('bad'); }
+    if (bad){ document.getElementById('coErr').textContent = 'كمّل الخانات المطلوبة بشكل صحيح.'; bad.focus(); return; }
+    document.getElementById('coErr').textContent = '';
+    try { const keep = {}; CO_KEYS.forEach(k => keep[k] = v(k)); localStorage.setItem('thm_customer', JSON.stringify(keep)); } catch (x) {}
+    let msg = 'مرحباً، أرغب بإتمام طلب من الموقع:\n\n🛍️ الطلب:\n' + order.lines.join('\n') + '\n\nالمجموع: ' + order.sum + ' درهم';
+    if (order.pct) msg += '\n' + order.label + ' ' + order.pct + '%: -' + fmt(order.sum - order.total) + ' درهم';
+    msg += '\nالإجمالي: ' + fmt(order.total) + ' درهم';
+    msg += '\n\n👤 بيانات العميل:\nالاسم: ' + v('coName') + '\nالجوال: ' + v('coPhone') + '\nالإمارة: ' + v('coCity') + '\nالعنوان: ' + v('coAddr');
+    if (mail) msg += '\nالإيميل: ' + mail;
+    if (v('coNote')) msg += '\nملاحظات: ' + v('coNote');
+    const no = orderNo();
+    msg = msg.replace('أرغب بإتمام طلب من الموقع:', 'طلب من الموقع رقم ' + no + ':');
+    const go = document.getElementById('coGo'); go.disabled = true; go.textContent = 'جاري إرسال الطلب...';
+    const done = () => {
+      coSent = true;
+      ['coF', 'coItems', 'coSum', 'coT'].forEach(id => document.getElementById(id).hidden = true);
+      document.getElementById('coDone').hidden = false;
+      document.getElementById('coNo').textContent = no;
+      document.getElementById('coDPh').textContent = v('coPhone');
+      document.getElementById('coDTot').textContent = fmt(order.total) + ' درهم';
+      document.getElementById('coHelp').href = waHref('مرحباً، عندي استفسار عن طلبي رقم ' + no);
+      go.disabled = false; go.textContent = 'تأكيد الطلب';
+      co.querySelector('.co-card').scrollTop = 0;
+    };
+    const fail = () => {
+      go.disabled = false; go.textContent = 'تأكيد الطلب';
+      document.getElementById('coErr').textContent = 'ما قدرنا نرسل الطلب الحين. أرسله عبر الواتساب بضغطة وحدة:';
+      const lk = document.getElementById('coLink'); lk.href = waHref(msg); lk.hidden = false;
+    };
+    if (window.THM_PREVIEW){ document.getElementById('coPv').hidden = false; setTimeout(done, 700); return; }
+    const body = { _subject: 'طلب جديد ' + no + ' · ' + fmt(order.total) + ' درهم', _template: 'box', _captcha: 'false',
+      'رقم الطلب': no, 'الاسم': v('coName'), 'الجوال': v('coPhone'), 'الإمارة': v('coCity'), 'العنوان': v('coAddr'),
+      'الإيميل': mail || '-', 'ملاحظات': v('coNote') || '-', 'الطلب': order.lines.join('\n'), 'المجموع': order.sum + ' درهم',
+      'الخصم': order.pct ? order.label + ' ' + order.pct + '% (-' + fmt(order.sum - order.total) + ' درهم)' : '-',
+      'الإجمالي': fmt(order.total) + ' درهم', 'رابط واتساب العميل': 'https://wa.me/' + (ph.replace(/\D/g, '').replace(/^0/, '971')) };
+    if (mail) body._replyto = mail;
+    if (SHEET_URL) { try { fetch(SHEET_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ no, name: v('coName'), phone: v('coPhone'), city: v('coCity'), addr: v('coAddr'), mail, note: v('coNote'), items: order.lines.join('\n'), sum: order.sum, off: body['الخصم'], total: fmt(order.total), wa: body['رابط واتساب العميل'] }) }).catch(() => {}); } catch (x) {} }
+    fetch(FORM_TO, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(body) })
+      .then(r => r.json()).then(j => (j && (j.success === true || j.success === 'true')) ? done() : fail()).catch(fail);
+  });
   const setQty = (k, q) => { if (q > 0) cart[k] = Math.min(q, 20); else delete cart[k]; saveCart(); renderCart(); };
   document.querySelectorAll('[data-add]').forEach(w => {
     const k = w.dataset.add;
